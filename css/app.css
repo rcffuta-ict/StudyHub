@@ -141,20 +141,20 @@ nav a:hover .sb-bob{animation-duration:.9s}
 @media (min-width:821px){
 html,body{height:100vh;height:100dvh;overflow:hidden}
 body{min-height:0;transition:grid-template-columns .25s ease}
-aside{position:sticky;top:0;height:100vh;height:100dvh;padding:16px 6px 16px 12px;overflow:hidden}
-.side-top{flex-shrink:0;position:sticky;top:0;z-index:2;background:var(--side);padding-right:10px}
-.side-scroll{--sb-thumb:rgba(107,101,92,.48);--sb-thumb-hover:rgba(107,101,92,.68);--sb-track:transparent;flex:1;min-height:0;padding-right:6px;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;scrollbar-color:var(--sb-thumb) var(--sb-track);scrollbar-width:thin}
+aside{position:sticky;top:0;height:100vh;height:100dvh;padding:16px 2px 16px 12px;overflow:hidden}
+.side-top{flex-shrink:0;position:sticky;top:0;z-index:2;background:var(--side);padding-right:14px}
+.side-scroll{--sb-thumb:rgba(107,101,92,.48);--sb-thumb-hover:rgba(107,101,92,.68);--sb-track:transparent;flex:1;min-height:0;padding-right:10px;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;scrollbar-color:var(--sb-thumb) var(--sb-track);scrollbar-width:thin}
 :root[data-theme=dark] .side-scroll{--sb-thumb:rgba(156,149,138,.62);--sb-thumb-hover:rgba(156,149,138,.8)}
 @supports selector(::-webkit-scrollbar){
 .side-scroll{scrollbar-color:auto;scrollbar-width:auto}
-.side-scroll::-webkit-scrollbar{width:5px}
+.side-scroll::-webkit-scrollbar{width:4px}
 .side-scroll::-webkit-scrollbar-track{background:var(--sb-track)}
 .side-scroll::-webkit-scrollbar-thumb{background:var(--sb-thumb);border-radius:999px}
 .side-scroll::-webkit-scrollbar-thumb:hover{background:var(--sb-thumb-hover)}
 .side-scroll::-webkit-scrollbar-button{display:none}
 }
 aside nav{flex:1 0 auto;overflow:visible}
-.side-end{padding-top:12px;padding-right:6px}
+.side-end{padding-top:12px;padding-right:10px}
 .main{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden}
 header{flex-shrink:0;position:sticky;top:0;z-index:30}
 main{flex:1;min-height:0;max-width:none;width:100%;margin:0;padding:20px max(20px,calc((100% - 1240px) / 2)) 32px;overflow-y:auto;overflow-x:hidden}
