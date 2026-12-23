@@ -1,0 +1,19 @@
+/* Motivation page styles (loaded after ../app.css) */
+header h1{font-size:20px}@media (max-width:560px){header h1{font-size:17px}}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:0 0 10px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--orange)}
+select,.in{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--well);color:var(--ink);padding:0 10px;font:inherit;min-width:0}
+.ghost{background:none;cursor:pointer}
+.hero-q{margin-bottom:14px}.hero-q .well{padding:24px}.hero-q small{color:var(--muted)}
+.hero-q blockquote{font-size:20px;margin:10px 0 18px;min-height:60px}.hero-q cite{font-size:13px}
+.two{grid-template-columns:1fr 1fr}
+.timer{text-align:center}.timer b{display:block;font-size:56px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.timer p{color:var(--muted);margin-bottom:14px}.timer div{display:flex;gap:8px;justify-content:center}
+#gf{display:flex;gap:8px}#gf .in{flex:1}
+#goals{list-style:none;margin-top:10px}#goals li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+#goals span{flex:1;overflow-wrap:anywhere}#goals input:checked+span{text-decoration:line-through;color:var(--muted)}#goals input{accent-color:var(--orange);width:17px;height:17px}
+#goals button{border:0;background:none;color:var(--muted);cursor:pointer}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+.lbl{display:flex;align-items:center;gap:6px}
+#no-goals{min-height:140px}#no-goals p{margin-bottom:0}

@@ -1,0 +1,112 @@
+/* Dedicated Admin Portal Login — uses exact design tokens from css/app.css */
+:root{
+  --bg:#FBF8F3;
+  --side:#fff;
+  --panel:#F5F0E8;
+  --well:#fff;
+  --line:#E9E2D6;
+  --ink:#14120F;
+  --muted:#6B655C;
+  --orange:#FF5B1F;
+  --soft:#FFEDE5;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#0C0B0A;
+  --side:#161412;
+  --panel:#1C1A17;
+  --well:#11100E;
+  --line:#2B2824;
+  --ink:#F5F1EA;
+  --muted:#9C958A;
+  --soft:#2D1A12;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:14px/1.5 Inter,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+
+.material-symbols-rounded{
+  font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20;
+  line-height:1;vertical-align:middle;user-select:none;
+}
+.ic{
+  width:18px;height:18px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;
+  fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+
+.al-wrap{width:100%;max-width:420px}
+.al-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:26px 24px;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.55);
+}
+
+.al-head{margin-bottom:20px}
+.al-brand{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:16px;
+}
+.al-logo{display:block;height:20px;width:auto}
+.al-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--orange);
+  color:var(--orange);font-size:12px;font-weight:600;
+}
+.al-badge .ic{width:14px;height:14px;font-size:14px}
+
+.al-head h1{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.al-sub{font-size:13px;color:var(--muted)}
+
+#alForm{display:flex;flex-direction:column;gap:14px}
+.al-fld{display:flex;flex-direction:column;gap:6px}
+.al-fld span{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.al-input-wrap{
+  display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;
+  border-radius:9999px;border:1px solid var(--line);background:var(--well);
+  color:var(--muted);transition:border-color .15s;
+}
+.al-input-wrap:focus-within{border-color:var(--orange);color:var(--ink)}
+.al-input-wrap input{
+  border:0;background:none;outline:0;width:100%;min-width:0;color:var(--ink);
+}
+.al-input-wrap input::placeholder{color:var(--muted);opacity:.65}
+
+.al-eye{
+  border:0;background:none;color:var(--muted);cursor:pointer;
+  display:grid;place-items:center;padding:4px;border-radius:6px;
+}
+.al-eye:hover{color:var(--ink)}
+
+.al-msg{
+  padding:10px 12px;border-radius:10px;
+  background:rgba(217,58,26,.12);border:1px solid rgba(217,58,26,.35);
+  color:#D93A1A;font-size:13px;line-height:1.4;
+}
+:root[data-theme=dark] .al-msg{color:#FF8A68}
+
+.al-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 18px;border-radius:9999px;border:0;
+  background:var(--orange);color:#fff;font-weight:600;cursor:pointer;
+  margin-top:4px;transition:background .15s,transform .1s;
+}
+.al-btn:hover{background:#E04A12}
+.al-btn:active{transform:translateY(1px)}
+.al-btn:disabled{opacity:.6;cursor:not-allowed}
+
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}

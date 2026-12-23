@@ -1,122 +1,64 @@
-# Studyhub
+# StudyHub
 
-A full-stack web application designed to boost academic performance by providing educational video content for students.
-
-## Tech Stack
-
-- **Frontend**: React.js with JavaScript
-- **Backend**: Node.js with Express
-- **Database**: MongoDB with Mongoose
-
-## Features
-
-- User authentication (Sign Up & Login)
-- Secure password hashing
-- JWT-based authentication
-- Protected routes
-- Responsive design
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v14 or higher)
-- MongoDB (local or MongoDB Atlas)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository
-2. Install dependencies for both frontend and backend:
-
-```bash
-# Frontend
-cd frontend
-npm install
-
-# Backend
-cd ../backend
-npm install
-```
-
-### Environment Setup
-
-1. **Backend**: Create a `.env` file in the `backend` directory:
-
-```env
-NODE_ENV=development
-PORT=5000
-MONGODB_URI=mongodb://localhost:27017/studyhub
-JWT_SECRET=your_super_secret_jwt_key_here
-FRONTEND_URL=http://localhost:3000
-```
-
-2. **Frontend**: Create a `.env` file in the `frontend` directory:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-### Running the Application
-
-1. **Start MongoDB** (if running locally):
-   - Make sure MongoDB is running on your system
-
-2. **Start the Backend**:
-```bash
-cd backend
-npm run dev
-```
-The backend will run on `http://localhost:5000`
-
-3. **Start the Frontend**:
-```bash
-cd frontend
-npm run dev
-```
-The frontend will run on `http://localhost:3000`
+StudyHub: past questions, handouts, tutors, CBT practice, and study groups for students, all in one place.
 
 ## Project Structure
 
+```text
+StudyHub/
+├── index.html                  # Landing page
+├── package.json                # Local dev server scripts
+├── serve.json                  # Static server config
+├── .editorconfig               # Editor formatting defaults
+├── .gitignore                  # Git ignore rules
+├── assets/
+│   └── images/
+│       ├── hero-bg.png         # Landing hero background
+│       └── studyhub-logo.svg   # Brand logo
+├── css/
+│   ├── landing.css             # Landing page styles
+│   ├── app.css                 # Shared signed-in app shell styles
+│   ├── auth.css                # Shared authentication page styles
+│   └── pages/                  # Per-page styles (loaded after app.css or auth.css)
+├── js/
+│   ├── landing.js              # Landing page interactivity
+│   ├── core/                   # Supabase client, sync, notifications, study timer, search
+│   │   ├── supabase-config.js
+│   │   ├── sync.js
+│   │   ├── notify.js
+│   │   ├── study.js
+│   │   └── search.js
+│   ├── shared/                 # Shared UI modules (sidebar, panels, dropdowns, confirm dialog)
+│   │   ├── sidebar.js
+│   │   ├── panels.js
+│   │   ├── dropdown.js
+│   │   └── confirm.js
+│   └── pages/                  # Per-page scripts
+└── pages/                      # App & auth pages (dashboard, courses, quizzes, forum, login, etc.)
 ```
-Studyhub/
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── context/
-│   │   ├── services/
-│   │   └── assets/
-│   └── package.json
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middleware/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   └── server.js
-│   └── package.json
-└── assets/
+
+## Getting Started
+
+### Run with the local dev server (recommended)
+
+```bash
+npm install
+npm run dev
 ```
 
-## API Endpoints
+Then open `http://localhost:5500` in your browser.
 
-### Authentication
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - Login user
-- `GET /api/auth/me` - Get current user (Protected)
+### Open directly
 
-## Future Features
+Since StudyHub is a static site with no build step, you can also open `index.html` directly in a browser.
 
-- Video listing and playback
-- YouTube video embedding
-- Course categories
-- Progress tracking
-- User profiles
-- Search functionality
+## Supabase Configuration
 
-## License
+- Client settings live in `js/core/supabase-config.js` (publishable key only — never put `sb_secret_...` keys in client files).
+- **Password reset redirect URL:** Make sure `<your-origin>/pages/reset-password.html` (for example `http://localhost:5500/pages/reset-password.html` locally and your production URL when deployed) is added to **Authentication → URL Configuration → Redirect URLs** in your Supabase dashboard.
 
-ISC
+## Customization
 
+- **Landing page theme:** Edit the `:root` CSS variables in `css/landing.css`.
+- **App theme (light/dark):** Edit the `:root` and `:root[data-theme=dark]` CSS variables in `css/app.css`.
+- **Auth pages:** Edit `css/auth.css`.

@@ -1,0 +1,496 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyHub – Boost Your Academic Performance</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<meta name="description" content="StudyHub: past questions, handouts, tutors, CBT practice and study groups for students, all in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..400,0..1,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+
+</head>
+<body>
+
+<!-- SVG symbols reused across the page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 40 40">
+      <!-- original StudyHub mark: open book + spark -->
+      <path d="M4 10c6-3 11-2 16 2v22c-5-4-10-5-16-2z" fill="currentColor"/>
+      <path d="M36 10c-6-3-11-2-16 2v22c5-4 10-5 16-2z" fill="currentColor" opacity=".72"/>
+      <circle cx="30" cy="6" r="3.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="logo" aria-label="StudyHub home"><img class="logo-img" src="assets/images/studyhub-logo.svg" alt="StudyHub"></a>
+    <nav class="nav-links" aria-label="Primary" id="navLinks">
+      <a href="#products">Resources</a>
+      <a href="#levels">Courses</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-light m-only" href="pages/login.html">Log in</a>
+      <a class="btn btn-orange m-only" href="pages/signup.html">Get started</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-light btn-sm" href="pages/login.html">Log in</a>
+      <a class="btn btn-orange btn-sm" href="pages/signup.html">Get started</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-rounded ic-open" aria-hidden="true">menu</span><span class="material-symbols-rounded ic-close" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <!-- Backdrop lives inside the hero so it is always exactly as tall as the hero -->
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Learning and Revision Infrastructure for Students.</h1>
+    <p class="lede">We use community and technology to make past questions, handouts, tutors and practice easier to find, faster to use, and free to start.</p>
+    <div class="btn-row">
+      <a class="btn btn-orange" href="pages/signup.html">Get started</a>
+      <a class="btn btn-light" href="#products">Browse resources</a>
+    </div>
+  </div>
+
+  <!-- 3D rotating card stage -->
+  <section class="stage" id="stage" aria-label="StudyHub features">
+    <div class="ring" id="ring">
+      <!-- 1 Video tutorials -->
+      <article class="card shot" style="background:linear-gradient(160deg,#ffb27a 0%,#ff6a2a 48%,#7c2d12 100%)">
+        <svg viewBox="0 0 230 300" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0"><circle cx="190" cy="52" r="26" fill="#fff" opacity=".28"/><path d="M0 235C50 205 95 222 140 200C175 183 205 190 230 178V300H0Z" fill="#16120e" opacity=".22"/><rect x="38" y="70" width="154" height="92" rx="8" fill="#fff" opacity=".16"/><path d="M58 128l26-22 20 14 26-30 40 38" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></svg>
+        <span class="play" style="position:absolute;left:50%;top:116px;margin:-23px 0 0 -23px"><span class="material-symbols-rounded" style="font-size:20px;color:#16120e;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20" aria-hidden="true">play_arrow</span></span>
+        <div class="cap"><span>Limits and continuity</span><b>12:40</b></div>
+      </article>
+      <!-- 2 CBT -->
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="timer"><span class="material-symbols-rounded" style="font-size:15px" aria-hidden="true">timer</span>24:31</span><span class="lbl" style="margin:0">Q 12 / 40</span></div>
+        <h3 style="margin-top:14px">Timed CBT simulator</h3>
+        <p>Which is the derivative of sin x?</p>
+        <div class="opt on"><b>A</b>cos x</div><div class="opt"><b>B</b>−cos x</div><div class="opt"><b>C</b>sin x</div>
+        <div class="push"><div class="s-bar"><i style="width:30%"></i></div></div>
+      </article>
+      <!-- 3 AI -->
+      <article class="card dark-card">
+        <span class="dot"></span>
+        <h3>StudyBuddy AI</h3>
+        <div class="s-chat">
+          <div class="bub me">Explain Newton’s second law</div>
+          <div class="bub ai">Step 1: Force equals mass times acceleration.<br>Step 2: F = ma, so a = F ÷ m.</div>
+          <div class="bub ai">Try this: a 5 kg box, 20 N push.</div>
+        </div>
+      </article>
+      <!-- 4 CGPA -->
+      <article class="card">
+        <h3>CGPA calculator</h3>
+        <p>Plan ahead to hit your target grade.</p>
+        <svg viewBox="0 0 190 76" width="100%" style="margin-top:14px" aria-hidden="true"><path d="M0 56L38 42L76 47L114 28L152 32L190 12V76H0Z" fill="rgba(255,90,31,.12)"/><path d="M0 56L38 42L76 47L114 28L152 32L190 12" fill="none" stroke="#FF5B1F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="12" r="4" fill="#FF5B1F"/></svg><div class="lbl" style="margin:6px 0 0">Target 4.50 · on track</div>
+        <div class="push big">4.52 <small>CGPA</small></div>
+      </article>
+      <!-- 5 Study groups -->
+      <article class="card glass">
+        <h3>Departmental study groups</h3>
+        <p>Join your course rep’s WhatsApp group.</p>
+        <div class="av" style="margin-top:18px"><i style="background:#FF5B1F">C</i><i style="background:#2D6BFF">A</i><i style="background:#16a34a">T</i><i style="background:#7c3aed">E</i><i style="background:#16120e">+</i></div>
+        <div class="lbl" style="margin-top:10px">128 members · Mechanical Eng.</div>
+        <div class="push"><span class="pill"><span class="material-symbols-rounded" style="font-size:14px" aria-hidden="true">add</span>Join group</span></div>
+      </article>
+      <!-- 6 Offline PDFs -->
+      <article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Offline PDFs</h3><span class="lbl" style="margin:0;color:#16a34a">● Saved</span></div>
+        <p>Study through power cuts, no data needed.</p>
+        <div style="margin-top:10px">
+          <div class="s-row"><span class="tick" style="background:rgba(255,90,31,.14)"><span class="material-symbols-rounded" style="color:#FF5B1F" aria-hidden="true">check</span></span>GST 101 handout.pdf</div>
+          <div class="s-row"><span class="tick" style="background:rgba(255,90,31,.14)"><span class="material-symbols-rounded" style="color:#FF5B1F" aria-hidden="true">check</span></span>PHY 102 notes.pdf</div>
+          <div class="s-row"><span class="tick" style="background:rgba(255,90,31,.14)"><span class="material-symbols-rounded" style="color:#FF5B1F" aria-hidden="true">check</span></span>CHM 101 past Qs.pdf</div>
+        </div>
+        <div class="push lbl" style="margin:0">Works with no internet</div>
+      </article>
+      <!-- 7 Past questions -->
+      <article class="card cream">
+        <h3>Past questions</h3>
+        <p>Every year, organised by course.</p>
+        <div style="margin-top:10px">
+          <div class="s-row"><span class="tick" style="background:var(--orange)"><span class="material-symbols-rounded" style="color:#fff" aria-hidden="true">check</span></span>2022 / 2023 session</div>
+          <div class="s-row"><span class="tick" style="background:var(--orange)"><span class="material-symbols-rounded" style="color:#fff" aria-hidden="true">check</span></span>2021 / 2022 session</div>
+          <div class="s-row"><span class="tick" style="background:var(--orange)"><span class="material-symbols-rounded" style="color:#fff" aria-hidden="true">check</span></span>2020 / 2021 session</div>
+          <div class="s-row"><span class="tick"></span>2019 / 2020 session</div>
+        </div>
+        <div class="push lbl" style="margin:0">3 of 4 sessions revised</div>
+      </article>
+      <!-- 8 Tutors -->
+      <article class="card shot" style="background:linear-gradient(170deg,#ffe3cf 0%,#ffb88c 55%,#ff7a45 100%)">
+        <svg viewBox="0 0 230 300" width="100%" height="100%" aria-hidden="true" style="position:absolute;inset:0"><circle cx="115" cy="112" r="44" fill="#16120e" opacity=".82"/><path d="M28 300c0-58 38-92 87-92s87 34 87 92z" fill="#16120e" opacity=".82"/><circle cx="115" cy="112" r="44" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/></svg>
+        <div class="cap"><span><b>Amaka O.</b> · Calculus</span><span class="stars" style="letter-spacing:0">★ 4.9</span></div>
+      </article>
+    </div>
+  </section>
+</section>
+
+<!-- ============ EVERYTHING YOU NEED TO EXCEL (bento) ============ -->
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">What you get</p><h2>Everything you need to excel</h2></div>
+    <div class="feats">
+
+      <!-- 1 · CBT & exam practice -->
+      <div class="feat">
+        <div class="fz-viz" aria-hidden="true"><div class="fz-vz">
+          <div class="fz-m" style="left:18px;top:30px;width:236px;height:200px;border-radius:12px 12px 0 0">
+            <i class="fz-b" style="left:14px;top:12px;width:84px"></i>
+            <div class="fz-row" style="top:30px"><i class="fz-cb on"></i><i class="fz-b" style="left:40px;top:17px;width:52px"></i><i class="fz-b" style="left:100px;top:17px;width:36px"></i></div>
+            <div class="fz-row" style="top:70px"><i class="fz-cb"></i><i class="fz-b" style="left:40px;top:17px;width:44px"></i><i class="fz-b" style="left:92px;top:17px;width:40px"></i></div>
+            <div class="fz-row" style="top:110px"><i class="fz-cb"></i><i class="fz-b" style="left:40px;top:17px;width:60px"></i><i class="fz-b" style="left:108px;top:17px;width:30px"></i></div>
+          </div>
+          <div class="fz-m" style="left:138px;top:50px;width:186px;height:176px">
+            <b class="fz-a" style="left:14px;top:12px;font-size:16px;font-weight:600;letter-spacing:-.02em">14:59</b>
+            <i class="fz-seg on" style="left:112px"></i><i class="fz-seg on" style="left:123px"></i><i class="fz-seg on" style="left:134px"></i><i class="fz-seg" style="left:145px"></i><i class="fz-seg" style="left:156px"></i>
+            <div class="fz-a" style="left:14px;right:14px;top:44px;height:4px;border-radius:2px;background:#E9E3D8"><i style="display:block;width:56%;height:100%;border-radius:2px;background:var(--blue)"></i></div>
+            <div class="fz-a" style="left:14px;right:14px;top:62px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <span class="fz-opt">A</span><span class="fz-opt ok">B Correct</span><span class="fz-opt">C</span><span class="fz-opt">D</span>
+            </div>
+          </div>
+        </div></div>
+        <div class="feat-body">
+          <h3>CBT &amp; exam practice</h3>
+          <p>Simulate real timed exam conditions with instant feedback.</p>
+        </div>
+      </div>
+
+      <!-- 2 · Study groups -->
+      <div class="feat">
+        <div class="fz-viz" aria-hidden="true"><div class="fz-vz">
+          <div class="fz-m" style="left:18px;top:30px;width:304px;height:200px;border-radius:12px 12px 0 0">
+            <span class="fz-av" style="left:10px;top:9px;background:#2D6BFF">A</span>
+            <span class="fz-av" style="left:27px;top:9px;background:#FF5B1F">T</span>
+            <span class="fz-av" style="left:44px;top:9px;background:#16A34A">E</span>
+            <span class="fz-live"><i></i>Live Study Session</span>
+            <span class="fz-a" style="right:10px;top:9px;width:22px;height:22px;border-radius:6px;background:#F1EBDF;display:grid;place-items:center;font-size:11px;letter-spacing:1px;line-height:0;padding-bottom:5px">···</span>
+            <div class="fz-a" style="left:0;right:0;top:40px;bottom:0;border-top:1px solid #F0EBE1">
+              <div class="fz-a" style="left:0;top:0;bottom:0;width:98px;border-right:1px solid #F0EBE1">
+                <div class="fz-a" style="left:0;right:0;top:0;height:46px;background:#FFF6EF;border-left:3px solid var(--orange)"><span class="fz-av" style="left:10px;top:11px;background:#8B6B4A;border:0">K</span><i class="fz-b" style="left:38px;top:14px;width:42px"></i><i class="fz-b" style="left:38px;top:26px;width:28px"></i></div>
+                <div class="fz-a" style="left:0;right:0;top:46px;height:46px;border-top:1px solid #F0EBE1"><span class="fz-av" style="left:10px;top:11px;background:#2F5D50;border:0">M</span><i class="fz-b" style="left:38px;top:14px;width:38px"></i><i class="fz-b" style="left:38px;top:26px;width:24px"></i></div>
+              </div>
+              <i class="fz-a" style="left:112px;top:14px;width:92px;height:20px;border-radius:10px;background:#EEE8DE"></i>
+              <i class="fz-a" style="right:12px;top:44px;width:150px;height:24px;border-radius:12px;background:var(--blue)"></i>
+              <span class="fz-dots" style="left:116px;top:84px"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div></div>
+        <div class="feat-body">
+          <h3>Study groups</h3>
+          <p>Collaborate with peers, share resources, and study together.</p>
+        </div>
+      </div>
+
+      <!-- 3 · Timetable & reminders -->
+      <div class="feat">
+        <div class="fz-viz" aria-hidden="true"><div class="fz-vz">
+          <div class="fz-m" style="left:62px;top:28px;width:200px;height:200px;border-radius:12px 12px 0 0">
+            <b class="fz-a" style="left:14px;top:12px;font-size:12px;font-weight:600">Timetable</b>
+            <div class="fz-a" style="left:0;right:0;top:34px;border-top:1px solid #F0EBE1"></div>
+            <div class="fz-a" style="left:12px;right:12px;top:46px;padding:8px 10px;border-left:3px solid var(--orange);background:#FFE9DC;border-radius:8px;line-height:1.35">
+              <b style="font-weight:600">10:00 AM — CSC 201</b><br><span style="color:var(--muted)">Lecture</span>
+            </div>
+            <div class="fz-a" style="left:12px;top:106px;width:142px;height:26px;border-radius:8px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-weight:500">
+              Visual reminder
+              <span class="material-symbols-rounded" style="font-size:13px;color:#fff" aria-hidden="true">notifications</span>
+            </div>
+            <i class="fz-b" style="left:14px;top:150px;width:90px"></i>
+            <i class="fz-b" style="left:14px;top:166px;width:64px"></i>
+          </div>
+          <div class="fz-cal" style="left:236px;top:10px">
+            <i style="left:9px;top:26px"></i><i style="left:26px;top:26px"></i><i class="hl" style="left:43px;top:26px"></i>
+            <i style="left:9px;top:40px"></i><i style="left:26px;top:40px"></i><i style="left:43px;top:40px"></i>
+          </div>
+          <svg class="fz-a" style="left:262px;top:68px;filter:drop-shadow(0 6px 10px rgba(90,60,20,.25))" width="38" height="42" viewBox="0 0 38 42" aria-hidden="true">
+            <path d="M19 3a10 10 0 00-10 10v8l-4 6v2h28v-2l-4-6v-8A10 10 0 0019 3z" fill="#FF5B1F"/>
+            <path d="M14 33a5 5 0 0010 0z" fill="#E64A10"/>
+            <circle cx="30" cy="9" r="7" fill="#14120F"/><rect x="29" y="5" width="2" height="5" rx="1" fill="#fff"/><circle cx="30" cy="12.5" r="1.1" fill="#fff"/>
+          </svg>
+        </div></div>
+        <div class="feat-body">
+          <h3>Timetable &amp; reminders</h3>
+          <p>Never miss a class or deadline with smart schedule notifications.</p>
+        </div>
+      </div>
+
+      <!-- 4 · Past questions & handouts -->
+      <div class="feat wide">
+        <div class="fz-viz" aria-hidden="true"><div class="fz-vz w">
+          <i class="fz-layer" style="left:48px;top:20px;width:196px;height:136px"></i>
+          <i class="fz-layer" style="left:34px;top:32px;width:196px;height:136px;background:#D3C9B7"></i>
+          <div class="fz-m" style="left:20px;top:44px;width:196px;height:136px">
+            <b class="fz-a" style="left:14px;top:13px;font-size:12px;font-weight:600">MTH 101 • Past Q&amp;A</b>
+            <i class="fz-b" style="left:14px;top:40px;width:128px;height:5px"></i>
+            <i class="fz-b" style="left:14px;top:52px;width:88px;height:5px"></i>
+            <span class="fz-a fz-stars" style="left:14px;top:68px">★★★★<s>★</s></span>
+            <span class="fz-dl"><span class="material-symbols-rounded" style="font-size:13px" aria-hidden="true">download</span>Download</span>
+            <span class="fz-pdf">PDF</span>
+          </div>
+          <i class="fz-layer" style="left:288px;top:20px;width:196px;height:136px"></i>
+          <i class="fz-layer" style="left:274px;top:32px;width:196px;height:136px;background:#D3C9B7"></i>
+          <div class="fz-m" style="left:244px;top:44px;width:196px;height:136px">
+            <b class="fz-a" style="left:14px;top:13px;font-size:12px;font-weight:600">PHY 102 • Lecture Notes</b>
+            <i class="fz-b" style="left:14px;top:40px;width:120px;height:5px"></i>
+            <i class="fz-b" style="left:14px;top:52px;width:82px;height:5px"></i>
+            <span class="fz-a fz-stars" style="left:14px;top:68px">★★★★<s>★</s></span>
+            <span class="fz-dl"><span class="material-symbols-rounded" style="font-size:13px" aria-hidden="true">download</span>Download</span>
+            <span class="fz-pdf">PDF</span>
+          </div>
+        </div></div>
+        <div class="feat-body">
+          <h3>Past questions &amp; handouts for your courses</h3>
+          <p>Access thousands of verified past exams, lecture notes, and study packs.</p>
+        </div>
+      </div>
+
+      <!-- 5 · Tutors -->
+      <div class="feat wide">
+        <div class="fz-viz" aria-hidden="true"><div class="fz-vz w">
+          <div class="fz-m tutor">
+            <div class="tutor-pic"><svg viewBox="0 0 104 104" aria-hidden="true">
+              <rect width="104" height="104" fill="#2F5D50"/>
+              <path d="M10 104c0-24 18-36 42-36s42 12 42 36z" fill="#A5672B"/>
+              <path d="M40 70l12 14 12-14-6-5H46z" fill="#F4EFE6"/>
+              <rect x="44" y="56" width="16" height="14" rx="6" fill="#C98A63"/>
+              <ellipse cx="52" cy="40" rx="19" ry="22" fill="#D9A07A"/>
+              <path d="M32 36c0-14 9-21 20-21s20 7 20 21c-4-8-10-11-20-11s-16 3-20 11z" fill="#2A1A12"/>
+              <circle cx="45" cy="42" r="2" fill="#2A1A12"/><circle cx="59" cy="42" r="2" fill="#2A1A12"/>
+              <path d="M44 52c4 5 12 5 16 0" fill="none" stroke="#7A3F26" stroke-width="2.2" stroke-linecap="round"/>
+            </svg></div>
+            <div class="tutor-info">
+              <div class="tutor-tags"><span>Math &amp; Physics</span><span>Social</span></div>
+              <div class="tutor-rate"><i>★</i><b>4.9</b><span>(120+ reviews)</span></div>
+              <div class="tutor-on">Online Now</div>
+              <span class="tutor-btn">Book 1-on-1</span>
+            </div>
+          </div>
+        </div></div>
+        <div class="feat-body">
+          <h3>Get matched with a tutor</h3>
+          <p>Book 1-on-1 sessions with expert educators for personalized help.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Study From Start to Finish</h2>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><div class="flow-card"><div class="paper">
+        <h4>Find a resource</h4>
+        <div class="field">Search course code or title…</div>
+        <div class="field">Level · 200</div>
+        <div class="row"><div><b>MTH 201 Past Questions</b><span>2019 – 2024 · PDF</span></div><span class="mini-btn">Open</span></div>
+        <div class="row"><div><b>PHY 203 Handout</b><span>Lecture notes · PDF</span></div><span class="mini-btn">Open</span></div>
+        <div class="row"><div><b>EEE 201 Tutorial</b><span>Video · 42 min</span></div><span class="mini-btn">Watch</span></div>
+      </div></div>
+      <p class="flow-note">1. Search by course code or title, then open past questions, handouts and tutorials in one tap.</p>
+      </div>
+
+      <div class="flow-step"><div class="flow-card"><div class="paper">
+        <h4>Pick your course</h4>
+        <div class="cascade" aria-hidden="true">
+          <div class="field select-mock" data-pick="faculty"><span>Select Faculty</span><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span></div>
+          <div class="field select-mock is-disabled" data-pick="department"><span>Select Department</span><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span></div>
+          <div class="field select-mock is-disabled" data-pick="level"><span>Select Level</span><span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span></div>
+        </div>
+        <div class="row" aria-hidden="true"><div><b>Selected: <span data-pick="summary">—</span></b><span data-pick="detail"></span></div><span class="mini-btn is-disabled" data-pick="go">Go</span></div>
+      </div></div>
+      <p class="flow-note">2. Choose your faculty, then department, then level to browse courses.</p>
+      </div>
+
+      <div class="flow-step"><div class="flow-card"><div class="paper">
+        <h4>Semester progress <span class="pill-tag">On track</span></h4>
+        <div class="small">Overall readiness</div>
+        <div class="big-num">72%</div>
+        <div class="bar"><i></i></div>
+        <div class="steps">
+          <div class="step done"><i></i>Read</div>
+          <div class="step done"><i></i>Practice</div>
+          <div class="step"><i></i>Review</div>
+          <div class="step"><i></i>Exam</div>
+        </div>
+        <div class="row"><div><b>Next: CBT mock</b><span>Tomorrow · 10:00</span></div><span class="mini-btn">Start</span></div>
+      </div></div>
+      <p class="flow-note">3. Track your revision, take timed practice tests and walk into exams prepared.</p>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+
+<!-- ============ LEVEL TABS ============ -->
+<section class="section" id="levels">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your courses</p><h2>Tailored to your level. Built for <em>your courses.</em></h2>
+    </div>
+
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" aria-selected="true" data-i="0">100 Level</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="1">200 Level</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="2">300 Level</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="3">400 Level</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="4">Final year</button>
+    </div>
+
+    <div class="panel" id="panel"><div class="panel-in fade" id="panelIn"></div></div>
+    <p class="caption">Tap a book to open it. Course codes and titles shown are samples.</p>
+  </div>
+</section>
+
+
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="stories">
+  <div class="wrap story">
+    <p class="eyebrow">Student stories</p>
+    <h2 class="vh">What students say about StudyHub</h2>
+    <blockquote>“Everything I needed for my courses was in one place. It made exam season feel manageable.”</blockquote>
+    <p><b>Samuel Olujola</b><br>500 Level, Management</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap why">
+    <div><p class="eyebrow">Why StudyHub</p><h2>Less searching.<br>More studying.</h2>
+      <p class="lede">Your materials, practice and people in one place.</p>
+      <a class="btn btn-orange" href="pages/signup.html">Start studying free</a>
+      <p class="small">Run by <b>RCF FUTA</b></p></div>
+    <ul>
+      <li><s>Scrolling group chats for past questions</s><h3>Search the course code</h3><p>Past questions and handouts sit together.</p></li>
+      <li><s>Losing access when your data runs out</s><h3>Save it for offline</h3><p>Read your PDFs without a connection.</p></li>
+      <li><s>Stuck on a topic the night before</s><h3>Ask someone who knows</h3><p>Reach your study group or book a tutor.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap faq">
+    <div class="section-head"><p class="eyebrow">Got Questions?</p><h2>Frequently Asked Questions</h2></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Are FUTA past questions and study materials free to download?</span><span class="plus">+</span></button><div class="acc-body"><p>Yes! All lecture notes, PDF summaries, and university past questions across 100L to 500L are 100% free to view and download for offline studying.</p></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How closely does the CBT Exam Simulator match real university CBT exams?</span><span class="plus">+</span></button><div class="acc-body"><p>Our CBT practice platform replicates official university computer-based testing interfaces, featuring 1-hour timed countdowns, instant scoring, and detailed step-by-step solution breakdowns.</p></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Can I calculate both single semester GPA and cumulative CGPA?</span><span class="plus">+</span></button><div class="acc-body"><p>Absolutely. The built-in CGPA Calculator supports multi-semester tracking, customizable credit units, grade scale options (5.0 scale), and target grade projections.</p></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Do I need a laptop?</span><span class="plus">+</span></button><div class="acc-body"><p>No. StudyHub works on any phone.</p></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How does StudyBuddy AI help with difficult course assignments?</span><span class="plus">+</span></button><div class="acc-body"><p>StudyBuddy AI is specially trained on university curricula to explain complex mathematical derivations, science formulae, and assignment questions clearly in simple terms.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-sec" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Contact Us</p>
+      <h2>Send a message to StudyHub</h2>
+    </div>
+    <form class="contact-card" id="contactForm" novalidate>
+      <div class="contact-grid">
+        <label class="c-field">
+          <span>Full name</span>
+          <input type="text" id="cName" name="name" placeholder="Alex Johnson" autocomplete="name" required>
+        </label>
+        <label class="c-field">
+          <span>Email</span>
+          <input type="email" id="cEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </label>
+      </div>
+      <label class="c-field">
+        <span>Subject</span>
+        <input type="text" id="cSubject" name="subject" placeholder="How can we help?" required>
+      </label>
+      <label class="c-field">
+        <span>Message</span>
+        <textarea id="cMessage" name="message" rows="4" placeholder="Write your message here…" required></textarea>
+      </label>
+      <p class="contact-status" id="contactStatus" role="status" hidden></p>
+      <div class="contact-actions">
+        <button type="submit" class="btn btn-orange" id="contactSubmit">Send to Admin</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta" id="cta">
+  <div class="glow"></div>
+  <div class="wrap">
+    <h2>Get materials, tutors, and practice with StudyHub</h2>
+    <div class="btn-row">
+      <a href="pages/signup.html" class="btn btn-orange">Get started</a>
+      <a href="#contact" class="btn btn-ghost">Contact StudyHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="foot-logo" aria-label="StudyHub home">
+          <img class="logo-img" src="assets/images/studyhub-logo.svg" alt="StudyHub">
+        </a>
+        <p class="foot-tagline">Study smarter. Perform better.</p>
+        <p class="foot-copy">© 2026 StudyHub, RCF FUTA. All rights reserved.</p>
+        <div class="foot-social">
+          <a href="#" class="foot-social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="foot-social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="17.5" x2="17.51" y2="17.5"/></svg></a>
+          <a href="#" class="foot-social-btn" aria-label="WhatsApp Channel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h6>Product</h6>
+        <a href="#products">Features</a>
+        <a href="#levels">Your courses</a>
+        <a href="#stories">Student stories</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h6>Company</h6>
+        <a href="#about">About</a>
+        <a href="#contact">Contact us</a>
+
+      </div>
+      <div class="foot-col">
+        <h6>Portals & Admin</h6>
+        <a href="pages/login.html">Student Portal Login</a>
+        <a href="pages/admin-login.html">System Admin Login</a>
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  <script src="js/landing.js" defer></script>
+</body>
+</html>
