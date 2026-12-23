@@ -33,12 +33,13 @@
   function pct(){return lessons.length?Math.round(nDone()/lessons.length*100):0}
   function ytEmbed(v){
     v=(v||'').trim();if(!v)return null;
-    if(/^[\w-]{11}$/.test(v))return{src:'https://www.youtube-nocookie.com/embed/'+v+'?rel=0&modestbranding=1',kind:'video',url:'https://youtu.be/'+v};
+    var q='rel=0&modestbranding=1&iv_load_policy=3';
+    if(/^[\w-]{11}$/.test(v))return{src:'https://www.youtube-nocookie.com/embed/'+v+'?'+q,kind:'video'};
     var vid=(v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)||[])[1]||'';
     var list=(v.match(/[?&]list=([A-Za-z0-9_-]+)/)||[])[1]||'';
-    if(vid&&list)return{src:'https://www.youtube-nocookie.com/embed/'+vid+'?list='+encodeURIComponent(list)+'&rel=0&modestbranding=1',kind:'playlist',url:v};
-    if(vid)return{src:'https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&modestbranding=1',kind:'video',url:v};
-    if(list)return{src:'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(list)+'&rel=0',kind:'playlist',url:v};
+    if(vid&&list)return{src:'https://www.youtube-nocookie.com/embed/'+vid+'?list='+encodeURIComponent(list)+'&'+q,kind:'playlist'};
+    if(vid)return{src:'https://www.youtube-nocookie.com/embed/'+vid+'?'+q,kind:'video'};
+    if(list)return{src:'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(list)+'&'+q,kind:'playlist'};
     return null;
   }
   function localCourse(){
@@ -122,17 +123,15 @@
     var v=vids[idx];
     $('lPlayer').innerHTML=v?'<iframe src="'+esc(v.src)+'" title="'+esc(s.id+' '+s.title+(vids.length>1?' ('+(v.kind==='playlist'?'Playlist ':'Video ')+(idx+1)+')':''))+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
       :'<div class="ln-soon"><span class="tile">'+IC.play+'</span><h3>Video coming soon</h3><p>The lecture video for this lesson has not been added yet. You can read the notes below.</p></div>';
-    var bar=$('lVbar'),box=$('lVids'),yt=$('lYt');
-    if(!v){bar.hidden=true;box.innerHTML='';return}
-    bar.hidden=false;yt.href=v.url;
-    if(vids.length>1){
-      var vc=0,pc=0;
-      box.hidden=false;
-      box.innerHTML=vids.map(function(item,k){
-        var lbl=item.kind==='playlist'?'Playlist '+(++pc):'Video '+(++vc);
-        return '<button type="button" class="ln-vid" data-vi="'+k+'" aria-pressed="'+(k===idx)+'">'+lbl+'</button>';
-      }).join('');
-    }else{box.hidden=true;box.innerHTML=''}
+    var bar=$('lVbar'),box=$('lVids');
+    if(!v||vids.length<=1){bar.hidden=true;box.hidden=true;box.innerHTML='';return}
+    bar.hidden=false;
+    var vc=0,pc=0;
+    box.hidden=false;
+    box.innerHTML=vids.map(function(item,k){
+      var lbl=item.kind==='playlist'?'Playlist '+(++pc):'Video '+(++vc);
+      return '<button type="button" class="ln-vid" data-vi="'+k+'" aria-pressed="'+(k===idx)+'">'+lbl+'</button>';
+    }).join('');
   }
   $('lVids').onclick=function(e){
     var b=e.target.closest('button.ln-vid');if(!b||!cur)return;

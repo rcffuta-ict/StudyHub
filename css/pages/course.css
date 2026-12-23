@@ -75,9 +75,7 @@ header h1{font-size:20px}
 .ln-vid{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
 .ln-vid:hover{border-color:var(--orange)}
 .ln-vid[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
-.ln-vid:focus-visible,.ln-yt:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.ln-yt{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;margin-left:auto}
-.ln-yt:hover{color:var(--orange)}
+.ln-vid:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .ln-soon{text-align:center;color:#C9C2B7;padding:20px}.ln-soon .tile{background:#1C1A17;color:#F5F1EA;margin:0 auto 12px}.ln-soon h3{color:#fff;margin-bottom:4px}.ln-soon p{font-size:13px;color:#9C958A}
 .ln-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.ln-head>div{flex:1;min-width:200px}.ln-head h2{font-size:22px;letter-spacing:-.02em;padding:0;margin-top:2px}
 .ln-done{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
@@ -94,7 +92,7 @@ header h1{font-size:20px}
 .og-h span{flex:1}.og-h small{color:var(--muted);font-weight:400}.og-h .ic{width:16px;height:16px;font-size:16px;color:var(--muted);transition:transform .15s}.og-h[aria-expanded=true] .ic{transform:rotate(180deg)}
 .og-l{display:grid;gap:2px;padding:0 0 6px}
 .ls{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer}
-.ls:hover{background:var(--panel)}.ls[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--orange)}.ls:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.ls:hover{background:var(--panel)}.ls[aria-current=true]{background:var(--soft)}.ls:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
 .ls .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:#fff}.ls .ck .ic{width:13px;height:13px;font-size:13px;opacity:0}
 .ls.done .ck{background:var(--orange);border-color:var(--orange)}.ls.done .ck .ic{opacity:1}
 .ls b{font-weight:600;color:var(--muted);min-width:28px;font-size:13px}.ls span{flex:1;min-width:0}.ls small{display:block;color:var(--muted);font-size:12px}

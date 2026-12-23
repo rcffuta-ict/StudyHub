@@ -192,8 +192,9 @@ dialog.adm-modal::backdrop{background:rgba(10,8,6,.5);backdrop-filter:blur(2px)}
   color:#D93A1A;font-size:12.5px;line-height:1.4;
 }
 :root[data-theme=dark] .adm-ferr{color:#FF8A68}
-#dMembers{z-index:110}
 .admin-page .scrim.on{z-index:105}
+.admin-page .drawer{z-index:110}
+.admin-page .toast{z-index:125}
 
 .chk-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;
