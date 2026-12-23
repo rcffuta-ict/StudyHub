@@ -121,7 +121,7 @@
     var ls_=ls('cl',{});ls_[code]=l.s.id;lw('cl',ls_)}
   function renderPlayer(s,vids,idx){
     var v=vids[idx];
-    $('lPlayer').innerHTML=v?'<iframe src="'+esc(v.src)+'" title="'+esc(s.id+' '+s.title+(vids.length>1?' ('+(v.kind==='playlist'?'Playlist ':'Video ')+(idx+1)+')':''))+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+    $('lPlayer').innerHTML=v?'<div class="ln-frame"><iframe src="'+esc(v.src)+'" title="'+esc(s.id+' '+s.title+(vids.length>1?' ('+(v.kind==='playlist'?'Playlist ':'Video ')+(idx+1)+')':''))+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ln-block ln-block-top" aria-hidden="true"></div><div class="ln-block ln-block-bl" aria-hidden="true"></div><div class="ln-block ln-block-br" aria-hidden="true"></div></div>'
       :'<div class="ln-soon"><span class="tile">'+IC.play+'</span><h3>Video coming soon</h3><p>The lecture video for this lesson has not been added yet. You can read the notes below.</p></div>';
     var bar=$('lVbar'),box=$('lVids');
     if(!v||vids.length<=1){bar.hidden=true;box.hidden=true;box.innerHTML='';return}
