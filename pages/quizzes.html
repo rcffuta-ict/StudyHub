@@ -1,0 +1,143 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='dark'||s==='light')?s:(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
+<title>Quizzes – StudyHub</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..400,0..1,0" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/pages/quizzes.css">
+<script>try{if(localStorage.getItem('sidebar')==='collapsed')document.documentElement.classList.add('collapsed')}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/core/supabase-config.js"></script>
+<script src="../js/core/sync.js"></script>
+</head>
+<body>
+<aside id="side">
+  <div class="side-top"><a class="logo" href="../index.html"><img class="logo-img" src="../assets/images/studyhub-logo.svg" alt="StudyHub"></a><button type="button" class="collapse" id="collapse" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span class="material-symbols-rounded ic" aria-hidden="true">view_sidebar</span></button></div>
+  <div class="side-scroll">
+  <nav aria-label="Dashboard">
+    <p>Study</p><a href="dashboard.html"><span class="material-symbols-rounded ic" aria-hidden="true">grid_view</span>Dashboard</a><a href="courses.html"><span class="material-symbols-rounded ic" aria-hidden="true">menu_book</span>Courses<span class="nav-meta" id="nav-courses-count"></span></a><a href="quizzes.html" class="on" aria-current="page"><span class="material-symbols-rounded ic" aria-hidden="true">lightbulb</span>Quizzes</a><a href="library.html"><span class="material-symbols-rounded ic" aria-hidden="true">library_books</span>Library</a><a href="studybuddy.html"><svg class="ic3d" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="sbBody" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#FFC9A8"/><stop offset=".45" stop-color="#FF6A2E"/><stop offset="1" stop-color="#B93A0A"/></radialGradient><radialGradient id="sbBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F5A524"/></radialGradient></defs><ellipse class="sb-shadow" cx="16" cy="29.2" rx="8" ry="1.6" fill="#000" opacity=".18"/><g class="sb-bob"><path d="M16 7V3.6" stroke="#B93A0A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="3.2" r="2.2" fill="url(#sbBall)"/><circle cx="16" cy="17.5" r="11.5" fill="url(#sbBody)"/><rect x="7.2" y="12.2" width="17.6" height="10.6" rx="5.3" fill="#2A1209"/><g class="sb-eyes"><ellipse cx="12.4" cy="17" rx="2.1" ry="2.5" fill="#fff"/><ellipse cx="19.6" cy="17" rx="2.1" ry="2.5" fill="#fff"/><circle cx="12.9" cy="16.4" r=".9" fill="#2A1209"/><circle cx="20.1" cy="16.4" r=".9" fill="#2A1209"/></g><path d="M13.4 21c1.5 1.3 3.7 1.3 5.2 0" stroke="#FFB38A" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="10.6" cy="9.4" rx="4.2" ry="2.3" fill="#fff" opacity=".4" transform="rotate(-30 10.6 9.4)"/></g><path class="sb-spark" d="M27 6l.9 2.3 2.3.9-2.3.9L27 12.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#FFD24A"/></svg>StudyBuddy</a>
+    <p>Tools</p><a href="cgpa.html"><span class="material-symbols-rounded ic" aria-hidden="true">calculate</span>CGPA Calculator</a>
+    <p>Community</p><a href="forum.html"><span class="material-symbols-rounded ic" aria-hidden="true">forum</span>Forum</a><a href="motivation.html"><span class="material-symbols-rounded ic" aria-hidden="true">local_fire_department</span>Motivation</a>
+  </nav>
+    <div class="buddy" id="buddy">
+      <button class="close" id="buddy-x" type="button" aria-label="Dismiss"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button>
+      <svg class="art" viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB48A"/><stop offset="1" stop-color="#FFE3CF"/></linearGradient></defs>
+        <rect width="200" height="104" fill="url(#sky)"/>
+        <path d="M0 80C40 60 75 92 120 76s60-6 80-2v30H0z" fill="#E8793F" opacity=".55"/>
+        <path d="M150 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM46 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
+      </svg>
+      <svg class="ic3d bm3" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="sb-shadow" cx="16" cy="29.2" rx="8" ry="1.6" fill="#000" opacity=".18"/><g class="sb-bob"><path d="M16 7V3.6" stroke="#B93A0A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="3.2" r="2.2" fill="url(#sbBall)"/><circle cx="16" cy="17.5" r="11.5" fill="url(#sbBody)"/><rect x="7.2" y="12.2" width="17.6" height="10.6" rx="5.3" fill="#2A1209"/><g class="sb-eyes"><ellipse cx="12.4" cy="17" rx="2.1" ry="2.5" fill="#fff"/><ellipse cx="19.6" cy="17" rx="2.1" ry="2.5" fill="#fff"/><circle cx="12.9" cy="16.4" r=".9" fill="#2A1209"/><circle cx="20.1" cy="16.4" r=".9" fill="#2A1209"/></g><path d="M13.4 21c1.5 1.3 3.7 1.3 5.2 0" stroke="#FFB38A" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="10.6" cy="9.4" rx="4.2" ry="2.3" fill="#fff" opacity=".4" transform="rotate(-30 10.6 9.4)"/></g><path class="sb-spark" d="M27 6l.9 2.3 2.3.9-2.3.9L27 12.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#FFD24A"/></svg>
+      <div class="buddy-body">
+        <strong>Meet StudyBuddy AI</strong>
+        <span>Get quick answers, understand tough topics and revise faster.</span>
+        <button type="button">Chat with StudyBuddy</button>
+      </div>
+    </div>
+  </div>
+  <div class="side-end">
+    <details class="user">
+      <summary><i>G</i><span><b>Guest</b><small>Student</small></span><span class="material-symbols-rounded ic" aria-hidden="true">keyboard_arrow_down</span></summary>
+      <div class="pop" role="menu" aria-label="Account menu"><p class="pl">Account</p><button class="pi" type="button" data-pop="set" role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">settings</span></span><span class="px"><b>Settings</b></span></button><button class="pi" type="button" data-pop="notif" role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">notifications</span></span><span class="px"><b>Notifications</b></span></button><hr><a class="pi" href="login.html" role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">logout</span></span><span class="px"><b>Log out</b></span></a></div>
+    </details>
+  </div>
+</aside>
+<div class="main">
+  <header>
+    <div class="head-left">
+      <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false"><span class="material-symbols-rounded ic" aria-hidden="true">menu</span></button>
+      <nav class="crumb" aria-label="Breadcrumb"><span class="crumb-cur">Quizzes</span></nav>
+    </div>
+    <label class="search"><span class="material-symbols-rounded ic" aria-hidden="true">search</span><input type="search" placeholder="Search features…" aria-label="Search"></label>
+    <div class="head-right">
+      <button class="icon push" id="theme" aria-label="Switch light or dark mode"><span class="material-symbols-rounded ic" aria-hidden="true">light_mode</span></button>
+      <button class="icon" aria-label="Notifications"><span class="material-symbols-rounded ic" aria-hidden="true">notifications</span></button>
+      <button class="icon" aria-label="Settings"><span class="material-symbols-rounded ic" aria-hidden="true">settings</span></button>
+    </div>
+  </header>
+  <main>
+    <div id="vSetup" class="qz-grid">
+      <section class="panel"><h2><span class="material-symbols-rounded ic" aria-hidden="true">lightbulb</span>Start a test</h2>
+        <div class="well">
+          <p class="qz-lead">Pick a course and practise the way you will in the exam hall: one question at a time, against the clock.</p>
+          <div class="qz-field"><label for="qc">Course</label><select id="qc"></select></div>
+          <div class="qz-two">
+            <div class="qz-field"><label for="qn">Questions</label><select id="qn"></select></div>
+            <div class="qz-field"><label for="qt">Time limit</label><select id="qt"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
+          </div>
+          <ul class="qz-rules">
+            <li>The timer starts as soon as you press Start.</li>
+            <li>You can change an answer or flag a question until you submit.</li>
+            <li>The test is submitted for you when the time is up.</li>
+            <li>Leaving this page does not pause the timer.</li>
+          </ul>
+          <button type="button" class="btn qz-start" id="qStart">Start test</button>
+          <p class="qz-note" id="qNote"></p>
+        </div></section>
+      <section class="panel"><h2><span class="material-symbols-rounded ic" aria-hidden="true">schedule</span>Recent attempts</h2>
+        <div class="well" id="qHist"></div></section>
+    </div>
+
+    <div id="vExam" hidden>
+      <div class="qz-bar">
+        <div class="qz-who"><b id="eCourse"></b><small id="eCount"></small></div>
+        <div class="qz-timer" id="eTimer" role="timer" aria-label="Time left"><span class="material-symbols-rounded ic" aria-hidden="true">timer</span><span id="eTime">00:00</span></div>
+        <button type="button" class="btn" id="eSubmit">Submit</button>
+      </div>
+      <div class="qz-prog" aria-hidden="true"><i id="eProg"></i></div>
+      <div class="qz-exam">
+        <section class="panel"><div class="well qz-card" id="eCard"></div></section>
+        <div class="panel qz-nav" role="region" aria-label="Question navigator"><h2>Questions <span id="eAns" class="qz-pill"></span></h2>
+          <div class="well"><div class="qz-grid-n" id="eGrid"></div>
+            <div class="qz-legend"><span><i class="lg cur"></i>Current</span><span><i class="lg ans"></i>Answered</span><span><i class="lg flg"></i>Flagged</span><span><i class="lg"></i>Not answered</span></div></div></div>
+      </div>
+    </div>
+
+    <div id="vResult" hidden></div>
+    <div class="qz-modal" id="qModal" hidden><div class="qz-dlg" role="dialog" aria-modal="true" aria-labelledby="mT"><h3 id="mT">Submit your test?</h3><p id="mP"></p><div class="qz-sum"><div><b id="mA">0</b><small>Answered</small></div><div><b id="mU">0</b><small>Unanswered</small></div><div><b id="mF">0</b><small>Flagged</small></div></div><div class="row"><button type="button" class="qz-btn" id="mBack">Keep working</button><button type="button" class="qz-btn pri" id="mGo">Submit now</button></div></div></div>
+    <p class="qz-live" id="qLive" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="dNotif" role="dialog" aria-modal="true" aria-labelledby="dnT" aria-hidden="true">
+  <div class="dr-head"><h2 id="dnT">Notifications</h2><button type="button" class="dr-link" id="nRead">Mark all read</button><button type="button" class="x" data-close aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+  <div class="dr-body" id="nList"></div>
+</div>
+<div class="drawer" id="dSet" role="dialog" aria-modal="true" aria-labelledby="dsT" aria-hidden="true">
+  <div class="dr-head"><h2 id="dsT">Settings</h2><button type="button" class="x" data-close aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+  <div class="dr-body">
+    <div class="set"><h3>Profile</h3>
+      <div class="s-av-row"><div class="s-av" id="sAvatarPreview">G</div><div class="s-av-meta"><b>Profile photo</b><small>PNG, JPEG or WEBP · Max 2 MB</small><div class="s-av-acts"><button type="button" class="s-av-btn" id="sAvatarUpload">Upload photo</button><button type="button" class="s-av-btn rm" id="sAvatarRemove" hidden>Remove</button><input type="file" id="sAvatarFile" accept="image/png,image/jpeg,image/webp" hidden></div><p class="s-av-err" id="sAvatarErr" role="alert" hidden></p></div></div>
+      <div class="sr"><div><b>Display name</b><small>Shown in the sidebar</small></div><input type="text" id="sName" maxlength="30" placeholder="Your name" autocomplete="name"></div>
+      <div class="sr"><div><b>Level</b></div><select id="sLevel"><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+    </div>
+    <div class="set"><h3>Exams</h3>
+      <div class="sr"><div><b>Exam start date</b><small>Used by the dashboard countdown · Set by Admin</small></div><span class="s-ro" id="sExam" aria-readonly="true"><span class="material-symbols-rounded ic" aria-hidden="true">lock</span><span class="s-ro-val">02/22/2027</span></span></div>
+    </div>
+    <div class="set"><h3>Appearance</h3>
+      <div class="sr"><div><b>Theme</b></div><div class="dseg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+    </div>
+    <div class="set"><h3>Notifications</h3>
+      <label class="sr"><div><b>Exam reminders</b><small>Countdown milestones</small></div><input type="checkbox" class="sw" data-n="exam"></label>
+      <label class="sr"><div><b>Forum replies</b><small>When someone answers in your groups</small></div><input type="checkbox" class="sw" data-n="forum"></label>
+      <label class="sr"><div><b>Daily study reminder</b><small>A nudge to start a focus session</small></div><input type="checkbox" class="sw" data-n="daily"></label>
+      <label class="sr"><div><b>New library materials</b><small>Past questions and notes</small></div><input type="checkbox" class="sw" data-n="lib"></label>
+    </div>
+  </div>
+  <div class="dr-foot"><button type="button" class="danger" id="sReset">Reset my data</button><a href="login.html">Log out</a></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../js/pages/quizzes.js"></script>
+<script src="../js/shared/sidebar.js"></script>
+
+<script src="../js/shared/panels.js"></script>
+<script src="../js/shared/dropdown.js" data-status-ph=""></script>
+<script src="../js/shared/confirm.js"></script>
+</body>
+</html>

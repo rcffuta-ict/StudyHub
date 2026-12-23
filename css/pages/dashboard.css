@@ -1,0 +1,18 @@
+/* Dashboard page styles (loaded after ../app.css) */
+.course{grid-template-columns:1fr minmax(140px,200px) auto}
+.course-prog{display:flex;align-items:center;gap:10px}
+.course-prog .bar{flex:1;height:6px;border-radius:9px;background:var(--panel);overflow:hidden}
+.bar{height:6px;border-radius:9px;background:var(--panel);overflow:hidden}.bar i{display:block;height:100%;background:var(--orange);border-radius:9px}
+.course-prog .pct{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.course .ghost{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.course .ghost:hover{border-color:var(--orange)}
+.course+.course{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#my-courses .empty{min-height:150px}
+@media (max-width:520px){
+  .course-prog{display:none}
+  .course{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .course>div:first-child{min-width:0}
+  .course b{display:block;white-space:nowrap}
+  .course small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .course .ghost{width:auto;flex-shrink:0;white-space:nowrap}
+}

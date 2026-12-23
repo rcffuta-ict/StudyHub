@@ -1,0 +1,111 @@
+/* Studybuddy page styles (loaded after ../app.css) */
+.course+.course{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#my-courses .empty{min-height:150px}
+header h1{font-size:20px}@media (max-width:560px){header h1{font-size:17px}}
+.main{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-bottom:16px}
+main{flex:1;min-height:0;padding-bottom:0;overflow:hidden}
+.sb{display:grid;grid-template-columns:1fr 248px;gap:14px;height:100%}
+.sb .panel{min-height:0}
+.chat-head{display:flex;align-items:center;gap:10px;padding:8px 8px 10px}.chat-head div{flex:1;min-width:0}.chat-head small{display:block;color:var(--muted);font-size:12px}
+.chat-head .ghost{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:var(--well);color:var(--ink)}
+.hbtn{display:none!important}
+.mini{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}.mini svg{width:26px;height:26px}
+.demo{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--orange);white-space:nowrap}
+.msgs{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:14px;min-height:0}
+.rb{display:flex;gap:10px;align-items:flex-start;max-width:min(90%,700px)}.rb .mini{width:30px;height:30px}.rb .mini svg{width:22px;height:22px}
+.bub{background:var(--panel);border-radius:4px 14px 14px 14px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rb .bub{white-space:normal;line-height:1.55}
+.rb .bub>*:first-child{margin-top:0}.rb .bub>*:last-child{margin-bottom:0}
+.rb .bub p{margin:8px 0}
+.rb .bub h3,.rb .bub h4{margin:12px 0 4px;font-size:15px;font-weight:700;line-height:1.35}
+.rb .bub h4{font-size:14px}
+.rb .bub ul,.rb .bub ol{margin:6px 0;padding-left:20px}
+.rb .bub li{margin:3px 0}
+.rb .bub hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.rb .bub code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;padding:1px 5px;border-radius:5px;background:var(--well);border:1px solid var(--line)}
+.rb .bub pre{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--well);border:1px solid var(--line);overflow-x:auto}
+.rb .bub pre code{padding:0;border:0;background:none;white-space:pre}
+.ru-wrap{align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:min(82%,560px)}
+.ru{align-self:flex-end;max-width:100%;background:var(--orange);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ru-act{display:flex;align-items:center;gap:4px;height:24px;opacity:0;transition:opacity .15s}
+.ru-wrap:hover .ru-act,.ru-wrap:focus-within .ru-act{opacity:1}
+@media (hover:none){.ru-act{opacity:.75}}
+.ru-act button{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+.ru-act button:hover{background:var(--panel);color:var(--ink)}
+.ru-act button.ok{color:var(--orange)}
+.ru-act .ic{width:14px;height:14px;font-size:14px}
+.ru-edit{width:min(460px,82vw);max-width:100%;background:var(--well);border:1px solid var(--orange);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 3px rgba(255,91,31,.14)}
+.ru-edit textarea{width:100%;resize:none;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.45;min-height:44px;max-height:180px}
+.ru-ebtn{display:flex;justify-content:flex-end;gap:8px}
+.ru-ebtn button{height:30px;padding:0 12px;font-size:13px;border-radius:8px;cursor:pointer}
+.ru-ebtn .ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.dots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--muted);animation:sbDot 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes sbDot{50%{opacity:.25;transform:translateY(-2px)}}
+.chat{position:relative}
+.msgs{position:relative}
+.welcome{margin:auto;text-align:center;width:100%;max-width:640px;padding:8px 4px;position:relative}
+.welcome:before{content:"";position:absolute;left:50%;top:-30px;width:360px;height:260px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,91,31,.22),rgba(255,91,31,0));pointer-events:none;animation:sbGlow 5s ease-in-out infinite}
+@keyframes sbGlow{50%{opacity:.6;transform:translateX(-50%) scale(1.08)}}
+.welcome .ic3d{width:104px;height:104px;margin:0 auto 4px;display:block;position:relative}
+.welcome h3{font-size:30px;letter-spacing:-.03em;line-height:1.15;position:relative}.welcome h3 em{font-style:normal;color:var(--orange)}
+.welcome p{color:var(--muted);margin:6px 0 22px;position:relative}
+.sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.sugg button{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--well);color:var(--ink);border-radius:99px;padding:8px 14px 8px 11px;cursor:pointer;font:inherit;font-size:13px;transition:transform .15s,border-color .15s,background .15s}
+.sugg button:hover{border-color:var(--orange);background:var(--soft);transform:translateY(-1px)}.sugg .ic{color:var(--orange);width:16px;height:16px}
+#f{display:flex;flex-direction:column;gap:6px;width:100%;max-width:720px;margin:0 auto;padding:10px 12px 8px;background:var(--well);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 28px -14px rgba(0,0,0,.28);text-align:left;position:relative}
+#f:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,91,31,.14),0 8px 28px -14px rgba(0,0,0,.28)}
+#t{width:100%;resize:none;min-height:52px;max-height:140px;border:0;outline:0;background:none;color:var(--ink);padding:6px 4px;font:inherit;font-size:16px;line-height:1.45}
+.frow{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);min-width:0}
+.chip .ic{width:16px;height:16px;font-size:16px;color:var(--orange);flex:none}
+.chip select{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;font:inherit;font-size:13px;max-width:170px;cursor:pointer;outline:0;padding-right:4px;text-overflow:ellipsis}
+.chip:focus-within{border-color:var(--orange)}
+.hint{flex:1;text-align:right;font-size:12px;color:var(--muted);opacity:.65}
+.send-btn{width:36px;height:36px}
+.fine{font-size:11px;color:var(--muted);text-align:center;padding:8px 12px 14px}
+.rb2{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.rb2:hover{border-color:var(--orange);color:var(--orange)}.rb2:active{transform:translateY(1px)}.rb2 .ic{width:17px;height:17px}.rb2:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.rb2.on{background:#D93A1A;border-color:#D93A1A;color:#fff}
+.pend{display:flex;gap:8px;flex-wrap:wrap;padding:2px 2px 4px}
+.f-status{font-size:12px;color:var(--muted);padding:2px 4px;line-height:1.4}
+.f-status.err{color:#D93A1A}
+.pc{position:relative;display:inline-flex;align-items:center;gap:8px;max-width:230px;padding:6px 28px 6px 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:12px}
+.pc img{width:38px;height:38px;object-fit:cover;border-radius:8px;flex:none}.pc .fi{width:38px;height:38px;border-radius:8px;background:var(--soft);color:var(--orange);display:grid;place-items:center;flex:none;font-size:10px;font-weight:700}
+.pc .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.pc audio{height:32px;max-width:190px}
+.pc>button{position:absolute;top:3px;right:3px;width:20px;height:20px;border:0;border-radius:50%;background:var(--well);color:var(--ink);cursor:pointer;line-height:1;font-size:12px}.pc>button:hover{background:var(--orange);color:#fff}
+.rec{display:flex;align-items:center;gap:10px;padding:6px 4px}.rec[hidden]{display:none}
+.rec i{width:10px;height:10px;border-radius:50%;background:#D93A1A;animation:sbRec 1s infinite}@keyframes sbRec{50%{opacity:.25}}
+.rec b{font-variant-numeric:tabular-nums}.rec span{flex:1;color:var(--muted);font-size:13px}
+.rec button{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.rec button:hover{border-color:var(--orange)}.rec .stop{background:var(--orange);border-color:var(--orange);color:#fff}
+.ru .am{display:block;margin-top:6px}.ru .am:first-child{margin-top:0}
+.ru audio{display:block;max-width:100%;height:36px}.ru img.ai{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:6px}
+.ru .af{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.14);font-size:13px}.ru .af .fi{font-size:9px;font-weight:700}
+.chat.start{background:none;border-color:transparent}
+.chat.start .idm,.chat.start .idt,.chat.start .demo{visibility:hidden}
+.chat.start .msgs{background:none;display:flex}
+.chat:not(.start) #f{margin-top:6px}
+.hist h2{justify-content:space-between;gap:8px;padding:8px 8px 8px 10px}
+.hist .well{overflow-y:auto;overflow-x:hidden;padding:6px;display:flex;flex-direction:column}.hist .empty{flex:1;min-height:160px}
+.hist-title{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1}
+.new-chat{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;font-size:12px;border-radius:8px;background:var(--well);color:var(--ink);flex:none;white-space:nowrap}
+.new-chat .ic{width:14px;height:14px;font-size:14px}
+.new-chat:hover{border-color:var(--orange)}
+.hist-back{display:none!important;align-items:center;gap:4px;height:30px;padding:0 10px 0 6px;font-size:13px;background:var(--well);color:var(--ink)}
+.hi{display:flex;align-items:center;border-radius:10px}.hi:hover{background:var(--panel)}.hi.on{background:var(--soft)}
+.hi-main{flex:1;min-width:0;border:0;background:none;text-align:left;padding:9px 8px;cursor:pointer;color:var(--ink)}
+.hi-main b{display:flex;align-items:center;gap:5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hi-main small{color:var(--muted);font-size:12px}
+.hi-pin{display:inline-flex;flex:none;color:var(--orange)}.hi-pin .ic{width:12px;height:12px;font-size:12px}
+.hi-more{border:0;background:none;color:var(--muted);cursor:pointer;padding:8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hi-more:hover{color:var(--ink)}
+.sb-pop{position:fixed;z-index:85;min-width:150px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--well);box-shadow:0 18px 40px -16px rgba(0,0,0,.45);animation:popIn .12s ease-out}
+.sb-pop button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.sb-pop button:hover{background:var(--panel)}.sb-pop button.danger{color:#D93A1A}
+.sb-pop .ic{width:15px;height:15px;font-size:15px;flex:none}
+@media (max-width:1000px){.sb{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}.hist{display:none}.sb.showhist .hist{display:flex}.sb.showhist .chat{display:none}.hbtn,.hist-back{display:inline-flex!important}.hist h2{gap:10px}}
+@media (max-width:520px){.chat-head small{display:none}.welcome h3{font-size:24px}.hint{display:none}.chip{flex:1}.chip select{max-width:none;width:100%}.send-btn{margin-left:auto}.demo{display:none}.chat-head .ghost{padding:0;width:34px;justify-content:center;font-size:0;gap:0}}
+@media (prefers-reduced-motion:reduce){.dots i,.welcome:before,.rec i{animation:none}}
+.chip .dd-t{border:0;background:none;height:auto;padding:0;font-size:13px;gap:6px;box-shadow:none}.chip .dd{max-width:170px}@media (max-width:520px){.chip .dd{max-width:none;flex:1}}
+/* Must stay after the page rules above: native <select> stays hidden behind the custom dropdown, chevron stays muted (see app.css) */
+.chip .dd>select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.chip .dd-t .ic{color:var(--muted)}

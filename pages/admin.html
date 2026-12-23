@@ -1,0 +1,338 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='dark'||s==='light')?s:(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
+<title>Admin Dashboard – StudyHub</title>
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..400,0..1,0" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/pages/admin.css">
+<script>try{if(localStorage.getItem('sidebar')==='collapsed')document.documentElement.classList.add('collapsed')}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/core/supabase-config.js"></script>
+<script>window.SH_LOGIN_URL='admin-login.html';</script>
+<script src="../js/core/sync.js"></script>
+</head>
+<body class="admin-page">
+<aside id="side">
+  <div class="side-top"><a class="logo" href="../index.html"><img class="logo-img" src="../assets/images/studyhub-logo.svg" alt="StudyHub"></a><button type="button" class="collapse" id="collapse" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><span class="material-symbols-rounded ic" aria-hidden="true">view_sidebar</span></button></div>
+  <div class="side-scroll">
+  <nav aria-label="Dashboard">
+    <p>Study</p><a href="dashboard.html"><span class="material-symbols-rounded ic" aria-hidden="true">grid_view</span>Dashboard</a><a href="courses.html"><span class="material-symbols-rounded ic" aria-hidden="true">menu_book</span>Courses<span class="nav-meta" id="nav-courses-count"></span></a><a href="quizzes.html"><span class="material-symbols-rounded ic" aria-hidden="true">lightbulb</span>Quizzes</a><a href="library.html"><span class="material-symbols-rounded ic" aria-hidden="true">library_books</span>Library</a><a href="studybuddy.html"><svg class="ic3d" viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="sbBody" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#FFC9A8"/><stop offset=".45" stop-color="#FF6A2E"/><stop offset="1" stop-color="#B93A0A"/></radialGradient><radialGradient id="sbBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#F5A524"/></radialGradient></defs><ellipse class="sb-shadow" cx="16" cy="29.2" rx="8" ry="1.6" fill="#000" opacity=".18"/><g class="sb-bob"><path d="M16 7V3.6" stroke="#B93A0A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="3.2" r="2.2" fill="url(#sbBall)"/><circle cx="16" cy="17.5" r="11.5" fill="url(#sbBody)"/><rect x="7.2" y="12.2" width="17.6" height="10.6" rx="5.3" fill="#2A1209"/><g class="sb-eyes"><ellipse cx="12.4" cy="17" rx="2.1" ry="2.5" fill="#fff"/><ellipse cx="19.6" cy="17" rx="2.1" ry="2.5" fill="#fff"/><circle cx="12.9" cy="16.4" r=".9" fill="#2A1209"/><circle cx="20.1" cy="16.4" r=".9" fill="#2A1209"/></g><path d="M13.4 21c1.5 1.3 3.7 1.3 5.2 0" stroke="#FFB38A" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="10.6" cy="9.4" rx="4.2" ry="2.3" fill="#fff" opacity=".4" transform="rotate(-30 10.6 9.4)"/></g><path class="sb-spark" d="M27 6l.9 2.3 2.3.9-2.3.9L27 12.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#FFD24A"/></svg>StudyBuddy</a>
+    <p>Tools</p><a href="cgpa.html"><span class="material-symbols-rounded ic" aria-hidden="true">calculate</span>CGPA Calculator</a>
+    <p>Community</p><a href="forum.html"><span class="material-symbols-rounded ic" aria-hidden="true">forum</span>Forum</a><a href="motivation.html"><span class="material-symbols-rounded ic" aria-hidden="true">local_fire_department</span>Motivation</a>
+    <p class="adm-nav-lbl">Management</p><a href="admin.html" class="on" aria-current="page"><span class="material-symbols-rounded ic" aria-hidden="true">verified_user</span>Admin</a>
+  </nav>
+    <div class="buddy" id="buddy">
+      <button class="close" id="buddy-x" type="button" aria-label="Dismiss"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button>
+      <svg class="art" viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB48A"/><stop offset="1" stop-color="#FFE3CF"/></linearGradient></defs>
+        <rect width="200" height="104" fill="url(#sky)"/>
+        <path d="M0 80C40 60 75 92 120 76s60-6 80-2v30H0z" fill="#E8793F" opacity=".55"/>
+        <path d="M150 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM46 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
+      </svg>
+      <svg class="ic3d bm3" viewBox="0 0 32 32" aria-hidden="true"><ellipse class="sb-shadow" cx="16" cy="29.2" rx="8" ry="1.6" fill="#000" opacity=".18"/><g class="sb-bob"><path d="M16 7V3.6" stroke="#B93A0A" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="3.2" r="2.2" fill="url(#sbBall)"/><circle cx="16" cy="17.5" r="11.5" fill="url(#sbBody)"/><rect x="7.2" y="12.2" width="17.6" height="10.6" rx="5.3" fill="#2A1209"/><g class="sb-eyes"><ellipse cx="12.4" cy="17" rx="2.1" ry="2.5" fill="#fff"/><ellipse cx="19.6" cy="17" rx="2.1" ry="2.5" fill="#fff"/><circle cx="12.9" cy="16.4" r=".9" fill="#2A1209"/><circle cx="20.1" cy="16.4" r=".9" fill="#2A1209"/></g><path d="M13.4 21c1.5 1.3 3.7 1.3 5.2 0" stroke="#FFB38A" stroke-width="1.3" stroke-linecap="round" fill="none"/><ellipse cx="10.6" cy="9.4" rx="4.2" ry="2.3" fill="#fff" opacity=".4" transform="rotate(-30 10.6 9.4)"/></g><path class="sb-spark" d="M27 6l.9 2.3 2.3.9-2.3.9L27 12.4l-.9-2.3-2.3-.9 2.3-.9z" fill="#FFD24A"/></svg>
+      <div class="buddy-body">
+        <strong>Meet StudyBuddy AI</strong>
+        <span>Get quick answers, understand tough topics and revise faster.</span>
+        <button type="button">Chat with StudyBuddy</button>
+      </div>
+    </div>
+  </div>
+  <div class="side-end">
+    <details class="user">
+      <summary><i>G</i><span><b>Guest</b><small id="admUserRole">Admin</small></span><span class="material-symbols-rounded ic" aria-hidden="true">keyboard_arrow_down</span></summary>
+      <div class="pop" role="menu" aria-label="Account menu"><p class="pl">Account</p><button class="pi" type="button" data-pop="set" role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">settings</span></span><span class="px"><b>Settings</b></span></button><button class="pi" type="button" data-pop="notif" role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">notifications</span></span><span class="px"><b>Notifications</b></span></button><hr><a class="pi" href="admin-login.html" data-admin-logout role="menuitem"><span class="pt"><span class="material-symbols-rounded ic" aria-hidden="true">logout</span></span><span class="px"><b>Log out</b></span></a></div>
+    </details>
+  </div>
+</aside>
+
+<div class="main">
+  <header>
+    <div class="head-left">
+      <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false"><span class="material-symbols-rounded ic" aria-hidden="true">menu</span></button>
+      <nav class="crumb" aria-label="Breadcrumb"><span class="crumb-cur">Admin Dashboard</span></nav>
+    </div>
+    <label class="search"><span class="material-symbols-rounded ic" aria-hidden="true">search</span><input type="search" id="admSearch" placeholder="Search features…" aria-label="Search"></label>
+    <div class="head-right">
+      <button class="icon push" id="theme" aria-label="Switch light or dark mode"><span class="material-symbols-rounded ic" aria-hidden="true">light_mode</span></button>
+      <button class="icon" aria-label="Notifications"><span class="material-symbols-rounded ic" aria-hidden="true">notifications</span></button>
+      <button class="icon" aria-label="Settings"><span class="material-symbols-rounded ic" aria-hidden="true">settings</span></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="admGuard" class="adm-guard" hidden>
+      <div class="panel">
+        <div class="well empty">
+          <span class="tile"><span class="material-symbols-rounded ic" aria-hidden="true">security</span></span>
+          <h3 id="guardTitle">Checking admin access…</h3>
+          <p id="guardText">Verifying your role permissions with StudyHub.</p>
+          <a class="btn" id="guardBack" href="admin-login.html" hidden>Go to Admin Login</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="admApp" hidden>
+      <div class="title">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <div class="adm-title-meta">
+            <span class="role-pill" id="rolePill" hidden></span>
+            <p>Manage tutors, courses, library materials, and group chats.</p>
+          </div>
+        </div>
+      </div>
+      <div class="adm-top">
+        <div class="adm-tabs" id="admTabs" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" data-tab="overview" aria-selected="true">
+            <span class="material-symbols-rounded ic" aria-hidden="true">grid_view</span>
+            Overview
+          </button>
+          <button type="button" role="tab" data-tab="tutors" id="tabTutors" aria-selected="false" hidden>
+            <span class="material-symbols-rounded ic" aria-hidden="true">group</span>
+            Tutors
+          </button>
+          <button type="button" role="tab" data-tab="courses" aria-selected="false">
+            <span class="material-symbols-rounded ic" aria-hidden="true">menu_book</span>
+            Courses
+          </button>
+          <button type="button" role="tab" data-tab="library" aria-selected="false">
+            <span class="material-symbols-rounded ic" aria-hidden="true">library_books</span>
+            Library
+          </button>
+          <button type="button" role="tab" data-tab="moderation" aria-selected="false">
+            <span class="material-symbols-rounded ic" aria-hidden="true">forum</span>
+            Group Moderation
+          </button>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section id="sec-overview" class="adm-sec" role="tabpanel">
+        <div class="grid g4 adm-kpis">
+          <section class="panel">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">group</span>Total Students</h2>
+            <div class="well stat"><b id="kpiStudents">–</b><span>Registered profiles</span></div>
+          </section>
+          <section class="panel">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">menu_book</span>Active Courses</h2>
+            <div class="well stat"><b id="kpiCourses">–</b><span>Catalog courses</span></div>
+          </section>
+          <section class="panel">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">description</span>Library PDFs</h2>
+            <div class="well stat"><b id="kpiPdfs">–</b><span>Study materials</span></div>
+          </section>
+          <section class="panel">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">forum</span>Open Groups</h2>
+            <div class="well stat"><b id="kpiGroups">–</b><span id="kpiGroupsSub">0 closed</span></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">schedule</span>Recent Moderation Actions</h2>
+            <button type="button" class="btn outline sm" id="refreshOverview">Refresh</button>
+          </div>
+          <div class="well" id="modLogBox"></div>
+        </section>
+      </section>
+
+      <!-- TUTORS (Super Admin Only) -->
+      <section id="sec-tutors" class="adm-sec" role="tabpanel" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">person_add</span>Admins &amp; Course Tutors</h2>
+            <button type="button" class="btn sm" id="btnAddTutor"><span class="material-symbols-rounded ic" aria-hidden="true">add</span>Add Tutor</button>
+          </div>
+          <div class="well tbl-wrap">
+            <table class="adm-tbl">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Assigned Courses</th><th>Actions</th></tr></thead>
+              <tbody id="tutorsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- COURSES -->
+      <section id="sec-courses" class="adm-sec" role="tabpanel" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">menu_book</span>Course Catalog</h2>
+            <button type="button" class="btn sm" id="btnAddCourse"><span class="material-symbols-rounded ic" aria-hidden="true">add</span>Add Course</button>
+          </div>
+          <div class="well tbl-wrap">
+            <table class="adm-tbl">
+              <thead><tr><th>Code</th><th>Title</th><th>Dept / School</th><th>Level</th><th>Members</th><th>Group Status</th></tr></thead>
+              <tbody id="coursesBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- LIBRARY -->
+      <section id="sec-library" class="adm-sec" role="tabpanel" hidden>
+        <section class="panel">
+          <div class="panel-head">
+            <h2><span class="material-symbols-rounded ic" aria-hidden="true">library_books</span>Library PDF Materials</h2>
+            <button type="button" class="btn sm" id="btnUploadPdf"><span class="material-symbols-rounded ic" aria-hidden="true">upload</span>Upload PDF</button>
+          </div>
+          <div class="well tbl-wrap">
+            <table class="adm-tbl">
+              <thead><tr><th>Title</th><th>Course Code</th><th>File Size</th><th>Uploaded By</th><th>Actions</th></tr></thead>
+              <tbody id="libraryBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- GROUP MODERATION -->
+      <section id="sec-moderation" class="adm-sec" role="tabpanel" hidden>
+        <div class="mod-split" id="modSplit">
+          <section class="panel mod-groups">
+            <div class="panel-head">
+              <h2>Course Groups</h2>
+            </div>
+            <div class="well mod-group-list" id="modGroups"></div>
+          </section>
+          <section class="panel mod-chat">
+            <div class="mod-chat-head" id="modChatHead">
+              <div class="mod-chat-title">
+                <button type="button" class="icon mod-back" id="modBack" aria-label="Back to groups"><span class="material-symbols-rounded ic" aria-hidden="true">chevron_left</span></button>
+                <span class="badge" id="modBadge">–</span>
+                <div>
+                  <div class="mod-title-row"><b id="modGroupTitle">Select a group</b><span class="status-pill" id="modGroupStatus" hidden>Open</span></div>
+                  <small id="modGroupSub">Choose a course group to monitor messages</small>
+                </div>
+              </div>
+              <div class="mod-chat-actions" id="modChatActions" hidden>
+                <button type="button" class="btn outline sm" id="btnViewMembers"><span class="material-symbols-rounded ic" aria-hidden="true">group</span>Members (<span id="modMemberCount">0</span>)</button>
+                <button type="button" class="btn sm" id="btnToggleGroup">Close Group</button>
+              </div>
+            </div>
+            <div class="well mod-msgs" id="modMsgs"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Add Tutor Modal -->
+<dialog id="dlgTutor" class="adm-modal" aria-labelledby="dlgTutorTitle">
+  <form method="dialog" id="formTutor" class="adm-form" novalidate>
+    <div class="adm-mhead"><h3 id="dlgTutorTitle">Add Course Tutor</h3><button type="button" class="x" data-close-modal aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+    <div class="adm-mbody">
+      <label class="fld"><span>Full Name</span><input type="text" id="tName" required maxlength="80" placeholder="e.g. Dr. Adaobi Okafor"></label>
+      <label class="fld"><span>Email Address</span><input type="email" id="tEmail" required placeholder="tutor@university.edu"></label>
+      <div class="fld"><span>Role</span>
+        <input type="hidden" id="tRole" value="tutor">
+        <div class="adm-dd" id="ddTRole" data-target="tRole" data-options='[{"v":"tutor","l":"Course Tutor (Admin)"},{"v":"super_admin","l":"Super Admin"}]'></div>
+      </div>
+      <div class="fld" id="tCoursesWrap"><span>Assigned Courses</span>
+        <div class="chk-grid" id="tCoursesGrid"></div>
+      </div>
+      <p class="adm-ferr" id="tErr" role="alert" hidden></p>
+    </div>
+    <div class="adm-mfoot"><button type="button" class="btn outline sm" data-close-modal>Cancel</button><button type="submit" class="btn sm" id="tSubmit">Save Tutor</button></div>
+  </form>
+</dialog>
+
+<!-- Add Course Modal -->
+<dialog id="dlgCourse" class="adm-modal" aria-labelledby="dlgCourseTitle">
+  <form method="dialog" id="formCourse" class="adm-form" novalidate>
+    <div class="adm-mhead"><h3 id="dlgCourseTitle">Add New Course</h3><button type="button" class="x" data-close-modal aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+    <div class="adm-mbody">
+      <div class="fld-row">
+        <label class="fld"><span>Course Code</span><input type="text" id="cCode" required maxlength="16" placeholder="e.g. CSC 201"></label>
+        <div class="fld"><span>Level</span>
+          <input type="hidden" id="cLevel" value="100">
+          <div class="adm-dd" id="ddCLevel" data-target="cLevel" data-options='[{"v":"100","l":"100 Level"},{"v":"200","l":"200 Level"},{"v":"300","l":"300 Level"},{"v":"400","l":"400 Level"},{"v":"500","l":"500 Level"}]'></div>
+        </div>
+      </div>
+      <label class="fld"><span>Course Title</span><input type="text" id="cTitle" required maxlength="120" placeholder="e.g. Computer Programming I"></label>
+      <div class="fld-row">
+        <label class="fld"><span>Department</span><input type="text" id="cDept" maxlength="80" placeholder="e.g. Computer Science"></label>
+        <label class="fld"><span>School / Faculty</span><input type="text" id="cSchool" maxlength="100" placeholder="e.g. School of Computing"></label>
+      </div>
+      <label class="fld"><span>Accent Color</span><input type="color" id="cColor" value="#FF5C1A"></label>
+      <p class="adm-ferr" id="cErr" role="alert" hidden></p>
+    </div>
+    <div class="adm-mfoot"><button type="button" class="btn outline sm" data-close-modal>Cancel</button><button type="submit" class="btn sm" id="cSubmit">Add Course</button></div>
+  </form>
+</dialog>
+
+<!-- Upload PDF Modal -->
+<dialog id="dlgPdf" class="adm-modal" aria-labelledby="dlgPdfTitle">
+  <form method="dialog" id="formPdf" class="adm-form" novalidate>
+    <div class="adm-mhead"><h3 id="dlgPdfTitle">Upload Library PDF</h3><button type="button" class="x" data-close-modal aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+    <div class="adm-mbody">
+      <label class="fld"><span>Material Title</span><input type="text" id="pTitle" required maxlength="140" placeholder="e.g. MTH 101 Calculus Lecture Notes"></label>
+      <div class="fld-row">
+        <div class="fld"><span>Course Code</span>
+          <input type="hidden" id="pCourse" value="">
+          <div class="adm-dd" id="ddPCourse" data-target="pCourse" data-options='[]'></div>
+        </div>
+        <div class="fld"><span>Material Type</span>
+          <input type="hidden" id="pType" value="Lecture Note">
+          <div class="adm-dd" id="ddPType" data-target="pType" data-options='[{"v":"Lecture Note","l":"Lecture Note"},{"v":"Past Question","l":"Past Question"},{"v":"Textbook","l":"Textbook"},{"v":"Lab Manual","l":"Lab Manual"}]'></div>
+        </div>
+      </div>
+      <div class="fld"><span>Level</span>
+        <input type="hidden" id="pLevel" value="100 Level">
+        <div class="adm-dd" id="ddPLevel" data-target="pLevel" data-options='[{"v":"100 Level","l":"100 Level"},{"v":"200 Level","l":"200 Level"},{"v":"300 Level","l":"300 Level"},{"v":"400 Level","l":"400 Level"},{"v":"500 Level","l":"500 Level"}]'></div>
+      </div>
+      <label class="fld"><span>PDF File (max 25 MB)</span><input type="file" id="pFile" accept=".pdf,application/pdf" required></label>
+      <p class="adm-ferr" id="pErr" role="alert" hidden></p>
+    </div>
+    <div class="adm-mfoot"><button type="button" class="btn outline sm" data-close-modal>Cancel</button><button type="submit" class="btn sm" id="pSubmit">Upload PDF</button></div>
+  </form>
+</dialog>
+
+<!-- Members Drawer -->
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="dMembers" role="dialog" aria-modal="true" aria-labelledby="dmT" aria-hidden="true">
+  <div class="dr-head"><h2 id="dmT">Group Members</h2><button type="button" class="x" id="dmClose" aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+  <div class="dr-body" id="dmList"></div>
+</div>
+
+<!-- Shared Drawers -->
+<div class="drawer" id="dNotif" role="dialog" aria-modal="true" aria-labelledby="dnT" aria-hidden="true">
+  <div class="dr-head"><h2 id="dnT">Notifications</h2><button type="button" class="dr-link" id="nRead">Mark all read</button><button type="button" class="x" data-close aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+  <div class="dr-body" id="nList"></div>
+</div>
+<div class="drawer" id="dSet" role="dialog" aria-modal="true" aria-labelledby="dsT" aria-hidden="true">
+  <div class="dr-head"><h2 id="dsT">Settings</h2><button type="button" class="x" data-close aria-label="Close"><span class="material-symbols-rounded ic" aria-hidden="true">close</span></button></div>
+  <div class="dr-body">
+    <div class="set"><h3>Profile</h3>
+      <div class="s-av-row"><div class="s-av" id="sAvatarPreview">G</div><div class="s-av-meta"><b>Profile photo</b><small>PNG, JPEG or WEBP · Max 2 MB</small><div class="s-av-acts"><button type="button" class="s-av-btn" id="sAvatarUpload">Upload photo</button><button type="button" class="s-av-btn rm" id="sAvatarRemove" hidden>Remove</button><input type="file" id="sAvatarFile" accept="image/png,image/jpeg,image/webp" hidden></div><p class="s-av-err" id="sAvatarErr" role="alert" hidden></p></div></div>
+      <div class="sr"><div><b>Display name</b><small>Shown in the sidebar</small></div><input type="text" id="sName" maxlength="30" placeholder="Your name" autocomplete="name"></div>
+      <div class="sr"><div><b>Level</b></div><select id="sLevel"><option>100 Level</option><option>200 Level</option><option>300 Level</option><option>400 Level</option><option>500 Level</option></select></div>
+    </div>
+    <div class="set"><h3>Exams</h3>
+      <div class="sr"><div><b>Exam start date</b><small>Used by the dashboard countdown</small></div><input type="date" id="sExam"></div>
+    </div>
+    <div class="set"><h3>Appearance</h3>
+      <div class="sr"><div><b>Theme</b></div><div class="dseg" role="group" aria-label="Theme"><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div></div>
+    </div>
+    <div class="set"><h3>Notifications</h3>
+      <label class="sr"><div><b>Exam reminders</b><small>Countdown milestones</small></div><input type="checkbox" class="sw" data-n="exam"></label>
+      <label class="sr"><div><b>Forum replies</b><small>When someone answers in your groups</small></div><input type="checkbox" class="sw" data-n="forum"></label>
+      <label class="sr"><div><b>Daily study reminder</b><small>A nudge to start a focus session</small></div><input type="checkbox" class="sw" data-n="daily"></label>
+      <label class="sr"><div><b>New library materials</b><small>Past questions and notes</small></div><input type="checkbox" class="sw" data-n="lib"></label>
+    </div>
+  </div>
+  <div class="dr-foot"><button type="button" class="danger" id="sReset">Reset my data</button><a href="admin-login.html" data-admin-logout>Log out</a></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../js/pages/admin.js"></script>
+<script src="../js/shared/sidebar.js"></script>
+<script src="../js/shared/panels.js"></script>
+<script src="../js/shared/dropdown.js"></script>
+<script src="../js/shared/confirm.js"></script>
+</body>
+</html>

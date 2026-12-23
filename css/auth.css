@@ -1,0 +1,116 @@
+/* StudyHub student auth pages: login, signup, reset password — unified centered card layout */
+:root{
+  --au-bg:#FBF8F3;
+  --au-card:#FFFFFF;
+  --au-input:#FBF8F3;
+  --au-line:#E9E2D6;
+  --au-ink:#14120F;
+  --au-muted:#6B655C;
+  --au-orange:#FF5C1A;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:14px/1.5 Inter,system-ui,sans-serif;
+  background:var(--au-bg);
+  color:var(--au-ink);
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px 16px;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--au-ink);font-weight:500;text-decoration:none}
+a:hover{text-decoration:underline}
+
+.material-symbols-rounded{
+  font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 20;
+  line-height:1;vertical-align:middle;user-select:none;
+}
+.ic{
+  width:18px;height:18px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;
+  fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+
+.help{
+  position:fixed;top:24px;right:40px;font-size:14px;color:var(--au-muted);z-index:10;
+}
+
+main{
+  width:100%;
+  max-width:440px;
+  background:var(--au-card);
+  border:1px solid var(--au-line);
+  border-radius:18px;
+  padding:28px 26px;
+  box-shadow:0 24px 64px rgba(20,18,15,.08);
+}
+
+.logo{display:inline-flex;align-items:center;margin-bottom:16px}
+.logo-img{display:block;height:22px;width:auto}
+
+h1{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.sub{color:var(--au-muted);font-size:13px;margin-bottom:20px}
+.step-lbl{font-size:12px;font-weight:600;color:var(--au-orange);margin-bottom:14px;letter-spacing:.01em}
+
+form:not([hidden]){display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:500;color:var(--au-muted)}
+
+.field{
+  display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;
+  border-radius:9999px;border:1px solid var(--au-line);background:var(--au-input);
+  color:var(--au-muted);transition:border-color .15s,background .15s;
+}
+.field:focus-within{border-color:var(--au-orange);background:#fff;color:var(--au-ink)}
+.field input,.field select{
+  border:0;background:none;outline:0;width:100%;min-width:0;height:100%;
+  color:var(--au-ink);font-size:14px;font-weight:400;
+}
+.field input::placeholder{color:#9C958A}
+.field select{cursor:pointer}
+
+.show{
+  border:0;background:none;color:var(--au-muted);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 6px;border-radius:9999px;font-size:12px;font-weight:500;flex:none;
+}
+.show:hover{color:var(--au-ink)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:44px;padding:0 18px;border-radius:9999px;
+  border:1px solid var(--au-orange);background:var(--au-orange);color:#fff;
+  font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.btn:hover{background:#E04A12;border-color:#E04A12;text-decoration:none}
+.btn:active{transform:scale(.99)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.alt-btn{
+  background:#fff;border-color:var(--au-line);color:var(--au-ink);
+}
+.alt-btn:hover{background:var(--au-bg);border-color:var(--au-orange)}
+.alt-btn b{color:#4285F4;font-size:15px}
+
+.or{
+  display:flex;align-items:center;gap:12px;font-size:12px;color:var(--au-muted);
+  margin:18px 0;
+}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--au-line)}
+
+.fine{text-align:center;font-size:11.5px;color:var(--au-muted);margin-top:16px;line-height:1.45}
+.swap{text-align:center;font-size:13px;color:var(--au-muted);margin-top:14px}
+.swap a{margin-left:4px;color:var(--au-orange);font-weight:600}
+
+#msg{text-align:center;font-size:13px;color:#B3261E;line-height:1.4}
+#msg:empty{display:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--au-orange);outline-offset:2px}
+@media(max-width:560px){
+  body{display:flex;flex-direction:column;justify-content:center}
+  .help{position:static;text-align:center;margin-bottom:18px}
+  main{padding:24px 18px}
+}
