@@ -3,9 +3,8 @@
 var EXAM_END=(function(){var d='2027-02-22';try{d=localStorage.getItem('exam-end')||d}catch(e){}return d+'T09:00:00+01:00'})();
 (function(){
   var $=function(i){return document.getElementById(i)},root=document.documentElement;
-  try{if(localStorage.getItem('theme')==='dark')root.dataset.theme='dark'}catch(e){}
   $('theme').onclick=function(){
-    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;
+    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;root.classList.toggle('dark',t==='dark');root.style.colorScheme=t;
     try{localStorage.setItem('theme',t)}catch(e){}
   };
   function menu(o){document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}

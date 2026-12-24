@@ -1,9 +1,8 @@
 /* Motivation page */
 (function(){
   var $=function(i){return document.getElementById(i)},root=document.documentElement;
-  try{if(localStorage.getItem('theme')==='dark')root.dataset.theme='dark'}catch(e){}
   $('theme').onclick=function(){
-    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;
+    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;root.classList.toggle('dark',t==='dark');root.style.colorScheme=t;
     try{localStorage.setItem('theme',t)}catch(e){}
   };
   function menu(o){document.body.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}

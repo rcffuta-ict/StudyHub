@@ -1,9 +1,8 @@
 /* Admin Dashboard: role-based management for Super Admins and Course Tutors */
 (function(){
   var $=function(i){return document.getElementById(i)},root=document.documentElement;
-  try{if(localStorage.getItem('theme')==='dark')root.dataset.theme='dark'}catch(e){}
   $('theme').onclick=function(){
-    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;
+    var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;root.classList.toggle('dark',t==='dark');root.style.colorScheme=t;
     try{localStorage.setItem('theme',t)}catch(e){}
   };
   var MENU_OPEN='<path d="M4 7h16M4 12h16M4 17h16"/>';
