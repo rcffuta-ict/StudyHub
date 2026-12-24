@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var s=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(s==='dark'||s==='light')?s:(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
 <title>StudyHub – Boost Your Academic Performance</title>
-<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png?v=2">
+<link rel="shortcut icon" href="assets/images/favicon-32x32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png?v=2">
+<link rel="manifest" href="site.webmanifest?v=2">
 <meta name="description" content="StudyHub: past questions, handouts, tutors, CBT practice and study groups for students, all in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,15 +382,46 @@
 <!-- ============ ABOUT ============ -->
 <section class="section" id="about">
   <div class="wrap why">
-    <div><p class="eyebrow">Why StudyHub</p><h2>Less searching.<br>More studying.</h2>
-      <p class="lede">Your materials, practice and people in one place.</p>
-      <a class="btn btn-orange" href="pages/signup.html">Start studying free</a>
-      <p class="small">Run by <b>RCF FUTA</b></p></div>
-    <ul>
-      <li><s>Scrolling group chats for past questions</s><h3>Search the course code</h3><p>Past questions and handouts sit together.</p></li>
-      <li><s>Losing access when your data runs out</s><h3>Save it for offline</h3><p>Read your PDFs without a connection.</p></li>
-      <li><s>Stuck on a topic the night before</s><h3>Ask someone who knows</h3><p>Reach your study group or book a tutor.</p></li>
-    </ul>
+    <div class="why-intro">
+      <p class="eyebrow">Why StudyHub</p>
+      <h2>Less searching.<br>More studying.</h2>
+      <p class="lede">Your past questions, handouts, CBT practice, and study groups—organized in one place so you can focus on what matters.</p>
+      <div class="why-actions">
+        <a class="btn btn-orange" href="pages/signup.html">Start studying free</a>
+        <span class="why-badge"><span class="why-dot" aria-hidden="true"></span>Run by <b>RCF FUTA</b></span>
+      </div>
+      <div class="why-metrics" aria-label="StudyHub highlights">
+        <div><b>100L–500L</b><span>Course coverage</span></div>
+        <div><b>Offline</b><span>Saved PDFs</span></div>
+        <div><b>100% Free</b><span>For students</span></div>
+      </div>
+    </div>
+    <div class="why-cards">
+      <article class="why-card">
+        <div class="why-card-top">
+          <span class="why-ic" aria-hidden="true"><span class="material-symbols-rounded">search</span></span>
+          <span class="why-old"><s>Scrolling group chats for past questions</s></span>
+        </div>
+        <h3>Search the course code</h3>
+        <p>Past questions, lecture notes, and handouts sit together by course code—ready in seconds instead of buried in old chats.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-card-top">
+          <span class="why-ic" aria-hidden="true"><span class="material-symbols-rounded">download_for_offline</span></span>
+          <span class="why-old"><s>Losing access when your data runs out</s></span>
+        </div>
+        <h3>Save it for offline</h3>
+        <p>Download your PDFs once and keep reading anywhere—even during network drops or late-night exam prep.</p>
+      </article>
+      <article class="why-card">
+        <div class="why-card-top">
+          <span class="why-ic" aria-hidden="true"><span class="material-symbols-rounded">forum</span></span>
+          <span class="why-old"><s>Stuck on a topic the night before</s></span>
+        </div>
+        <h3>Ask someone who knows</h3>
+        <p>Jump into your course study group, ask StudyBuddy AI, or connect with a tutor when a derivation won't click.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -393,11 +429,11 @@
 <section class="section" id="faq">
   <div class="wrap faq">
     <div class="section-head"><p class="eyebrow">Got Questions?</p><h2>Frequently Asked Questions</h2></div>
-    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Are FUTA past questions and study materials free to download?</span><span class="plus">+</span></button><div class="acc-body"><p>Yes! All lecture notes, PDF summaries, and university past questions across 100L to 500L are 100% free to view and download for offline studying.</p></div></div>
-    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How closely does the CBT Exam Simulator match real university CBT exams?</span><span class="plus">+</span></button><div class="acc-body"><p>Our CBT practice platform replicates official university computer-based testing interfaces, featuring 1-hour timed countdowns, instant scoring, and detailed step-by-step solution breakdowns.</p></div></div>
-    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Can I calculate both single semester GPA and cumulative CGPA?</span><span class="plus">+</span></button><div class="acc-body"><p>Absolutely. The built-in CGPA Calculator supports multi-semester tracking, customizable credit units, grade scale options (5.0 scale), and target grade projections.</p></div></div>
-    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Do I need a laptop?</span><span class="plus">+</span></button><div class="acc-body"><p>No. StudyHub works on any phone.</p></div></div>
-    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How does StudyBuddy AI help with difficult course assignments?</span><span class="plus">+</span></button><div class="acc-body"><p>StudyBuddy AI is specially trained on university curricula to explain complex mathematical derivations, science formulae, and assignment questions clearly in simple terms.</p></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Are FUTA past questions and study materials free to download?</span><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><p>Yes! All lecture notes, PDF summaries, and university past questions across 100L to 500L are 100% free to view and download for offline studying.</p></div></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How closely does the CBT Exam Simulator match real university CBT exams?</span><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><p>Our CBT practice platform replicates official university computer-based testing interfaces, featuring 1-hour timed countdowns, instant scoring, and detailed step-by-step solution breakdowns.</p></div></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Can I calculate both single semester GPA and cumulative CGPA?</span><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><p>Absolutely. The built-in CGPA Calculator supports multi-semester tracking, customizable credit units, grade scale options (5.0 scale), and target grade projections.</p></div></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">Do I need a laptop?</span><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><p>No. StudyHub works on any phone.</p></div></div></div>
+    <div class="acc"><button class="acc-head" aria-expanded="false"><span class="t">How does StudyBuddy AI help with difficult course assignments?</span><span class="plus">+</span></button><div class="acc-body"><div class="acc-inner"><p>StudyBuddy AI is specially trained on university curricula to explain complex mathematical derivations, science formulae, and assignment questions clearly in simple terms.</p></div></div></div>
   </div>
 </section>
 
