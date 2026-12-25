@@ -89,6 +89,10 @@
         data.catalog=check(res[7]);
         data.catalog.forEach(function(c){var p=c.code.slice(0,3);data.names[p]=c.dept||data.names[p]||p;data.colors[p]=c.color||data.colors[p]||'#FF5B1F';data.schools[p]=c.school||data.schools[p]||'General Studies';data.closed[c.code]=!!c.is_closed});
         var prof=check(res[8]);
+        if(location.pathname.indexOf('admin.html')<0&&(!prof||!prof.faculty||!prof.department)){
+          location.replace((window.SH_SIGNUP_URL||'signup.html')+'?oauth=google');
+          return new Promise(function(){});
+        }
         var meta=(r.data.session.user&&r.data.session.user.user_metadata)||{};
         var oauthAv=(meta.avatar_url||meta.picture||'');
         var profAv=(prof&&prof.avatar_url)||'';

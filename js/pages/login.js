@@ -42,7 +42,7 @@ $('google').onclick=async function(){
     const { error } = await db.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/pages/dashboard.html`
+        redirectTo: `${window.location.origin}/pages/signup.html?oauth=google`
       }
     });
     if(error){
