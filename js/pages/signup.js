@@ -73,10 +73,10 @@ function completeOAuthProfile(){
   var name=(meta.full_name||meta.name||'').trim();
   b.disabled=true;b.textContent='Saving…';m.textContent='';
   function fail(t){b.disabled=false;b.textContent='Continue to dashboard';m.textContent=t}
-  var row={id:oauthUser.id,faculty:faculty,department:department,level:level};
-  if(name)row.full_name=name;
+  var fields={faculty:faculty,department:department,level:level};
+  if(name)fields.full_name=name;
   Promise.all([
-    db.from('profiles').upsert(row,{onConflict:'id'}),
+    db.from('profiles').update(fields).eq('id',oauthUser.id),
     db.auth.updateUser({data:{faculty:faculty,department:department,level:level}})
   ]).then(function(res){
     if(res[0]&&res[0].error)return fail(res[0].error.message);
