@@ -20,7 +20,7 @@ function startCooldown(btn,secs){
 }
 function showAsk(error){
   flag(false);$('set').hidden=true;$('verify-otp').hidden=true;$('ask').hidden=false;
-  $('sub').textContent='Enter your email and we will send you a 6-digit reset code.';
+  $('sub').textContent='Enter your email and we will send you a reset link.';
   msg.style.color='#B3261E';msg.textContent=error||'';
 }
 function showOtp(email){
