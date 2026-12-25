@@ -301,7 +301,7 @@
     list.forEach(function(m){if(m.user_id&&avUrls[m.user_id]===undefined&&missing.indexOf(m.user_id)<0)missing.push(m.user_id)});
     if(!missing.length)return;
     missing.forEach(function(id){avUrls[id]=''});
-    db.from('profiles').select('id,avatar_url').in('id',missing).then(function(r){
+    db.rpc('profile_avatars',{user_ids:missing}).then(function(r){
       if(r.error||!r.data)return;
       var changed=false;
       r.data.forEach(function(p){if(p.avatar_url){avUrls[p.id]=p.avatar_url;changed=true}});
@@ -443,8 +443,10 @@
         var row=el('div','msg-row'+(cont?' cont':'')),av=el('span','av',initials(x.sender_name));
         av.style.background=avColor(x.user_id,x.sender_name);
         var avUrl=avUrls[x.user_id]||(x.user_id===me&&window.SH&&SH.data&&SH.data.profile?SH.data.profile.avatarUrl:'');
-        if(avUrl){
-          var im=document.createElement('img');im.src=avUrl;im.alt='';
+        var safeAvUrl='';
+        if(avUrl){try{var p=new URL(avUrl,location.origin);if(p.protocol==='https:'||p.protocol==='http:')safeAvUrl=p.href}catch(e){}}
+        if(safeAvUrl){
+          var im=document.createElement('img');im.src=safeAvUrl;im.alt='';
           im.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%;display:block';
           im.onerror=function(){this.remove();av.textContent=initials(x.sender_name)};
           av.textContent='';av.append(im);

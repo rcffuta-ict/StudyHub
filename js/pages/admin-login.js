@@ -25,17 +25,32 @@
     var uid=user.id,email=(user.email||'').trim().toLowerCase();
     return db.from('user_roles')
       .select('role,name,email,user_id')
-      .or('user_id.eq.'+uid+',email.ilike.'+email)
+      .eq('user_id',uid)
       .maybeSingle()
       .then(function(r){
         if(r.error){
           console.error('[AdminLogin] user_roles lookup error:',r.error);
           throw new Error(r.error.message||'Could not verify admin role.');
         }
-        if(!r.data||['super_admin','tutor'].indexOf(r.data.role)<0){
+        if(r.data)return r.data;
+        if(!email)return null;
+        return db.from('user_roles')
+          .select('role,name,email,user_id')
+          .ilike('email',email)
+          .maybeSingle()
+          .then(function(r2){
+            if(r2.error){
+              console.error('[AdminLogin] user_roles email lookup error:',r2.error);
+              throw new Error(r2.error.message||'Could not verify admin role.');
+            }
+            return r2.data||null;
+          });
+      })
+      .then(function(row){
+        if(!row||['super_admin','tutor'].indexOf(row.role)<0){
           return null;
         }
-        return r.data;
+        return row;
       });
   }
 

@@ -63,13 +63,18 @@
   $('nRead').onclick=function(){notifs.forEach(function(n){n.read=true});saveN();badge();renderN()};
   badge();
   /* settings */
+  function safeUrl(u){
+    if(!u||typeof u!=='string')return '';
+    try{var p=new URL(u,location.origin);return(p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch(e){return ''}
+  }
   function paintAv(el,url,name){
     if(!el)return;
     var letter=(name||'G').charAt(0).toUpperCase();
+    var su=safeUrl(url);
     el.textContent='';
-    if(url){
+    if(su){
       var img=document.createElement('img');
-      img.src=url;img.alt=name||'Profile photo';
+      img.src=su;img.alt=name||'Profile photo';
       img.onerror=function(){this.remove();el.textContent=letter};
       el.append(img);
     }else el.textContent=letter;

@@ -5,15 +5,9 @@ document.querySelectorAll('.show').forEach(function(b){b.onclick=function(){
 }});
 var msg=$('msg');
 (function(){
-  var vt=new URLSearchParams(location.search).get('verify_token');
-  if(!vt)return;
-  if(history.replaceState)history.replaceState(null,'',location.pathname);
-  fetch('/api/email/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:vt,type:'verify'})})
-    .then(function(r){return r.json().then(function(d){return{ok:r.ok&&d.ok,data:d}})})
-    .then(function(res){
-      if(res.ok){msg.style.color='#1B7A3D';msg.textContent='Email verified! You can now sign in.'}
-      else{msg.style.color='#B3261E';msg.textContent=(res.data&&res.data.error)||'Verification link is invalid or expired.'}
-    }).catch(function(){});
+  if(/[#&]type=signup/.test(location.hash)||new URLSearchParams(location.search).get('code')){
+    msg.style.color='#1B7A3D';msg.textContent='Email verified! You can now sign in.';
+  }
 })();
 function showSignedIn(user){
   $('form').hidden=true;$('signed').hidden=false;

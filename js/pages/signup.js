@@ -4,12 +4,14 @@ document.querySelectorAll('.show').forEach(function(b){b.onclick=function(){
   var i=$(b.dataset.for),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show';
 }});
 /* Shown after Supabase accepts the sign-up */
-function sendEmail(email,name){
-  return fetch('/api/email/send',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({type:'verify',email:email,name:name,redirectOrigin:location.origin})
-  }).then(function(res){return res.json().catch(function(){return {}}).then(function(d){return{ok:res.ok&&d.ok,data:d}})});
+function resendVerification(email){
+  return db.auth.resend({
+    type:'signup',
+    email:email,
+    options:{emailRedirectTo:location.origin+'/pages/login.html'}
+  }).then(function(r){
+    return{ok:!r.error,data:r.error?{error:r.error.message}:{}};
+  });
 }
 function startCooldown(btn,secs){
   var left=secs||60;
@@ -30,7 +32,7 @@ function done(title,text,href,label,email,name){var m=document.querySelector('ma
     startCooldown(rb,60);
     rb.onclick=function(){
       rb.disabled=true;rb.textContent='Sending…';rm.textContent='';rm.style.color='#6B655C';
-      sendEmail(email,name).then(function(r){
+      resendVerification(email).then(function(r){
         if(!r.ok){
           rm.style.color='#B3261E';
           rm.textContent=(r.data&&r.data.error)||'Could not resend email.';
@@ -51,15 +53,15 @@ function createAccount(){
   b.disabled=true;b.textContent='Creating account…';m.textContent='';
   function fail(t){b.disabled=false;b.textContent='Create account';m.textContent=t}
   db.auth.signUp({email:email,password:$('p1').value,
-    options:{data:{full_name:name,faculty:$('faculty').value,department:$('department').value,level:level}}
+    options:{
+      data:{full_name:name,faculty:$('faculty').value,department:$('department').value,level:level},
+      emailRedirectTo:location.origin+'/pages/login.html'
+    }
   }).then(function(r){
     if(r.error)return fail(r.error.message);
-    /* Send branded welcome & verification email via Resend backend */
-    return sendEmail(email,name).catch(function(){return{ok:false}}).then(function(){
-      if(!r.data.session)return done('Check your email','Check your inbox — we sent a verification link to '+email+'. Open it, then log in.','login.html','Go to log in',email,name);
-      try{localStorage.setItem('name',name.slice(0,30));localStorage.setItem('level',level)}catch(e){}
-      window.location.replace('dashboard.html');
-    });
+    if(!r.data.session)return done('Check your email','Check your inbox — we sent a verification link to '+email+'. Open it, then log in.','login.html','Go to log in',email,name);
+    try{localStorage.setItem('name',name.slice(0,30));localStorage.setItem('level',level)}catch(e){}
+    window.location.replace('dashboard.html');
   }).catch(function(){fail('Something went wrong. Please try again.')});
 }
 $('google').onclick=async function(){

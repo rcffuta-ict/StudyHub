@@ -54,7 +54,18 @@ function readBody(req) {
   });
 }
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), geolocation=(), payment=(), usb=(), microphone=(self)',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://dndkvclsvkdegmnhholt.supabase.co https://*.googleusercontent.com https://i.ytimg.com https://res.cloudinary.com; media-src 'self' blob: https://dndkvclsvkdegmnhholt.supabase.co; connect-src 'self' https://dndkvclsvkdegmnhholt.supabase.co wss://dndkvclsvkdegmnhholt.supabase.co https://res.cloudinary.com https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+};
+
 const server = http.createServer(async (req, res) => {
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    res.setHeader(k, v);
+  }
   const urlPath = (req.url || '/').split('?')[0];
 
   if (apiRoutes[urlPath]) {

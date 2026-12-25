@@ -196,8 +196,14 @@
       setTimeout(function(){b.classList.remove('done');b.innerHTML=DL},1800);
     }
 
-    if(r.url){
-      fetch(r.url).then(function(res){
+    function safeUrl(u){
+      if(!u||typeof u!=='string')return '';
+      try{var p=new URL(u,location.origin);return(p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch(e){return ''}
+    }
+
+    var safeFileUrl=safeUrl(r.url);
+    if(safeFileUrl){
+      fetch(safeFileUrl).then(function(res){
         if(!res.ok)throw new Error('HTTP '+res.status);
         return res.blob();
       }).then(function(blob){
@@ -208,7 +214,7 @@
         setTimeout(function(){URL.revokeObjectURL(u)},1000);
         markDone();
       }).catch(function(){
-        window.open(r.url,'_blank','noopener');
+        window.open(safeFileUrl,'_blank','noopener');
         markDone();
       });
       return;
@@ -216,8 +222,9 @@
 
     if(r.path){
       db.storage.from('library').createSignedUrl(r.path,120,{download:downloadName}).then(function(x){
-        if(x.error||!x.data){alert('Could not download this file. Check your internet and try again.');return}
-        location.assign(x.data.signedUrl);
+        var su=x.data&&safeUrl(x.data.signedUrl);
+        if(x.error||!su){alert('Could not download this file. Check your internet and try again.');return}
+        location.assign(su);
         markDone();
       });
     }

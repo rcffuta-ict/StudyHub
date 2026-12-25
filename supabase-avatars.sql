@@ -5,17 +5,36 @@
 alter table public.profiles
   add column if not exists avatar_url text;
 
--- Allow authenticated users to read profile avatars in Forum/Chats
+-- Restrict public.profiles SELECT to the owner (and staff), and expose only
+-- public avatar fields via a SECURITY DEFINER RPC for Forum/Chats.
 drop policy if exists "Authenticated users can read profile avatars" on public.profiles;
-create policy "Authenticated users can read profile avatars"
+drop policy if exists "Users can read own profile" on public.profiles;
+create policy "Users can read own profile"
   on public.profiles for select
   to authenticated
-  using (true);
+  using ((select auth.uid()) = id);
 
--- 2. Create public 'avatars' storage bucket
-insert into storage.buckets (id, name, public)
-values ('avatars', 'avatars', true)
-on conflict (id) do update set public = true;
+create or replace function public.profile_avatars(user_ids uuid[])
+returns table (id uuid, full_name text, avatar_url text)
+language sql
+security definer
+set search_path = ''
+as $$
+  select p.id, p.full_name, p.avatar_url
+  from public.profiles p
+  where p.id = any(user_ids);
+$$;
+
+revoke all on function public.profile_avatars(uuid[]) from public, anon;
+grant execute on function public.profile_avatars(uuid[]) to authenticated;
+
+-- 2. Create public 'avatars' storage bucket with server-side MIME & 2 MB size limits
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 2097152, array['image/png', 'image/jpeg', 'image/webp'])
+on conflict (id) do update set
+  public = true,
+  file_size_limit = 2097152,
+  allowed_mime_types = array['image/png', 'image/jpeg', 'image/webp'];
 
 -- 3. Storage RLS policies: public read, authenticated write/update/delete own folder only
 drop policy if exists "Avatar images are publicly readable" on storage.objects;

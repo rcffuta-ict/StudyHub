@@ -21,6 +21,10 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
   if($('buddy-x'))$('buddy-x').onclick=function(e){e.stopPropagation();$('buddy').hidden=true};
 
+  function safeUrl(u){
+    if(!u||typeof u!=='string')return '';
+    try{var p=new URL(u,location.origin);return(p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch(e){return ''}
+  }
   function esc(s){
     return String(s==null?'':s).replace(/[&<>"']/g,function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -501,7 +505,7 @@
     var file=$('pFile').files&&$('pFile').files[0];
     if(!title)return setModalErr('pErr','Please enter a material title.');
     if(!file)return setModalErr('pErr','Please select a PDF file to upload.');
-    if(file.size>25*1024*1024)return setModalErr('pErr','PDF must be 25 MB or smaller.');
+    if(file.size>50*1024*1024)return setModalErr('pErr','PDF must be 50 MB or smaller.');
     var safeName=file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');
     var path=code.replace(/\s+/g,'_')+'/'+Date.now()+'-'+safeName;
     var btn=$('pSubmit');btn.disabled=true;btn.textContent='Uploading…';
@@ -528,11 +532,12 @@
     if(dl){
       var item=state.library.find(function(x){return String(x.id)===dl.dataset.id});
       if(!item)return;
-      if(item.file_url){window.open(item.file_url,'_blank','noopener');return}
+      if(item.file_url){var su=safeUrl(item.file_url);if(su)window.open(su,'_blank','noopener');else toast('Invalid file URL');return}
       if(item.file_path){
         db.storage.from('library').createSignedUrl(item.file_path,120).then(function(r){
-          if(r.error||!r.data)return toast('Could not open file');
-          window.open(r.data.signedUrl,'_blank','noopener');
+          var su=r.data&&safeUrl(r.data.signedUrl);
+          if(r.error||!su)return toast('Could not open file');
+          window.open(su,'_blank','noopener');
         });
       }
     }else if(del){
@@ -788,10 +793,21 @@
       state.email=(sess.user.email||'').trim().toLowerCase();
       state.name=(d&&d.profile&&d.profile.name)||state.email;
 
-      db.from('user_roles')
-        .select('role,assigned_courses,name,email,user_id')
-        .or('user_id.eq.'+state.me+',email.ilike.'+state.email)
-        .maybeSingle()
+      function lookupRole(){
+        return db.from('user_roles')
+          .select('role,assigned_courses,name,email,user_id')
+          .eq('user_id',state.me)
+          .maybeSingle()
+          .then(function(r){
+            if(r.error||r.data||!state.email)return r;
+            return db.from('user_roles')
+              .select('role,assigned_courses,name,email,user_id')
+              .ilike('email',state.email)
+              .maybeSingle();
+          });
+      }
+
+      lookupRole()
         .then(function(r){
           if(r.error){
             console.error('[Admin] user_roles lookup error:',r.error);

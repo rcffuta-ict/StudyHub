@@ -1,8 +1,63 @@
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const DEFAULT_ORIGINS = [
+  "http://localhost:5500",
+  "http://127.0.0.1:5500",
+];
+
+const ALLOWED_MIME_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "image/gif",
+  "audio/webm",
+  "audio/mp4",
+  "audio/ogg",
+  "audio/mpeg",
+  "audio/wav",
+]);
+
+const MAX_MESSAGES = 30;
+const MAX_TEXT_CHARS = 35000;
+const MAX_FILES_PER_MESSAGE = 5;
+const MAX_INLINE_BASE64_CHARS = 6 * 1024 * 1024;
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX_REQUESTS = 20;
+
+const userRateBuckets = new Map<string, number[]>();
+
+function getAllowedOrigins(): Set<string> {
+  const raw = Deno.env.get("ALLOWED_ORIGINS") || "";
+  const extra = raw.split(",").map((s) => s.trim()).filter(Boolean);
+  return new Set([...DEFAULT_ORIGINS, ...extra]);
+}
+
+function getCorsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("Origin") || "";
+  const allowed = getAllowedOrigins();
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
+  if (origin && allowed.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+  return headers;
+}
+
+function checkUserRateLimit(userId: string): { ok: boolean; retryAfter?: number } {
+  const now = Date.now();
+  const recent = (userRateBuckets.get(userId) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX_REQUESTS) {
+    const retryAfter = Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - recent[0])) / 1000));
+    userRateBuckets.set(userId, recent);
+    return { ok: false, retryAfter };
+  }
+  recent.push(now);
+  userRateBuckets.set(userId, recent);
+  return { ok: true };
+}
 
 interface ChatFile {
   name?: string;
@@ -29,11 +84,17 @@ interface CourseInfo {
   topics?: unknown[];
 }
 
-function jsonResponse(body: Record<string, unknown>, status = 200): Response {
+function jsonResponse(
+  req: Request,
+  body: Record<string, unknown>,
+  status = 200,
+  extraHeaders: Record<string, string> = {},
+): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
-      ...corsHeaders,
+      ...getCorsHeaders(req),
+      ...extraHeaders,
       "Content-Type": "application/json",
     },
   });
@@ -118,56 +179,111 @@ function buildSystemInstruction(course?: string, courseInfo?: CourseInfo): strin
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers: getCorsHeaders(req) });
   }
 
   if (req.method !== "POST") {
-    return jsonResponse({ error: "Method not allowed. Use POST." }, 405);
+    return jsonResponse(req, { error: "Method not allowed. Use POST." }, 405);
+  }
+
+  const authHeader = req.headers.get("Authorization") || "";
+  if (!authHeader.startsWith("Bearer ")) {
+    return jsonResponse(req, { error: "Authentication required." }, 401);
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  if (!supabaseUrl || !supabaseAnonKey) {
+    console.error("Missing SUPABASE_URL or SUPABASE_ANON_KEY in Edge Function env.");
+    return jsonResponse(req, { error: "Server auth configuration error." }, 500);
+  }
+
+  const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) {
+    return jsonResponse(req, { error: "Invalid or expired session." }, 401);
+  }
+
+  const rate = checkUserRateLimit(user.id);
+  if (!rate.ok) {
+    return jsonResponse(
+      req,
+      { error: "Too many requests. Please wait a moment and try again." },
+      429,
+      { "Retry-After": String(rate.retryAfter || 60) },
+    );
   }
 
   const apiKey = Deno.env.get("GEMINI_API_KEY");
   if (!apiKey) {
-    return jsonResponse({ error: "GEMINI_API_KEY is not configured." }, 500);
+    console.error("GEMINI_API_KEY is not configured.");
+    return jsonResponse(req, { error: "AI service is not configured." }, 500);
   }
 
   let payload: { messages?: ChatMessage[]; course?: string; courseInfo?: CourseInfo };
   try {
     payload = await req.json();
   } catch {
-    return jsonResponse({ error: "Invalid JSON request body." }, 400);
+    return jsonResponse(req, { error: "Invalid JSON request body." }, 400);
   }
 
   const rawMessages = Array.isArray(payload?.messages) ? payload.messages : [];
   if (rawMessages.length === 0) {
-    return jsonResponse({ error: "The messages array must not be empty." }, 400);
+    return jsonResponse(req, { error: "The messages array must not be empty." }, 400);
+  }
+  if (rawMessages.length > MAX_MESSAGES) {
+    return jsonResponse(req, { error: `Too many messages (max ${MAX_MESSAGES}).` }, 400);
   }
 
-  const contents = rawMessages
-    .map((m) => {
-      const text = buildMessageText(m);
-      const parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> = [];
-      if (text) parts.push({ text });
-      if (Array.isArray(m.files)) {
-        for (const f of m.files) {
-          if (f.data && f.mimeType) {
-            parts.push({ inlineData: { mimeType: f.mimeType, data: f.data } });
+  const contents: Array<{ role: string; parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> }> = [];
+  for (const m of rawMessages) {
+    const rawText = buildMessageText(m);
+    if (rawText.length > MAX_TEXT_CHARS) {
+      return jsonResponse(req, { error: `Message text exceeds ${MAX_TEXT_CHARS} characters.` }, 400);
+    }
+    const parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> = [];
+    if (rawText) parts.push({ text: rawText });
+    if (Array.isArray(m.files)) {
+      if (m.files.length > MAX_FILES_PER_MESSAGE) {
+        return jsonResponse(req, { error: `Too many files in one message (max ${MAX_FILES_PER_MESSAGE}).` }, 400);
+      }
+      for (const f of m.files) {
+        if (f.data || f.mimeType) {
+          const mime = String(f.mimeType || "").split(";")[0].trim().toLowerCase();
+          if (!ALLOWED_MIME_TYPES.has(mime)) {
+            return jsonResponse(req, { error: "Unsupported attachment MIME type." }, 400);
           }
+          if (typeof f.data !== "string" || f.data.length === 0 || f.data.length > MAX_INLINE_BASE64_CHARS) {
+            return jsonResponse(req, { error: "Attachment exceeds size limit." }, 400);
+          }
+          parts.push({ inlineData: { mimeType: mime, data: f.data } });
         }
       }
-      if (parts.length === 0) return null;
-      return {
+    }
+    if (parts.length > 0) {
+      contents.push({
         role: m.role === "bot" || m.role === "model" ? "model" : "user",
         parts,
-      };
-    })
-    .filter((entry): entry is { role: string; parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> } => entry !== null);
-
-  if (contents.length === 0) {
-    return jsonResponse({ error: "No non-empty messages to process." }, 400);
+      });
+    }
   }
 
-  const course = typeof payload?.course === "string" ? payload.course : "";
-  const courseInfo = payload?.courseInfo && typeof payload.courseInfo === "object" ? payload.courseInfo : undefined;
+  if (contents.length === 0) {
+    return jsonResponse(req, { error: "No non-empty messages to process." }, 400);
+  }
+
+  const course = typeof payload?.course === "string" ? payload.course.slice(0, 40) : "";
+  const courseInfo = payload?.courseInfo && typeof payload.courseInfo === "object"
+    ? {
+        code: typeof payload.courseInfo.code === "string" ? payload.courseInfo.code.slice(0, 40) : undefined,
+        title: typeof payload.courseInfo.title === "string" ? payload.courseInfo.title.slice(0, 200) : undefined,
+        dept: typeof payload.courseInfo.dept === "string" ? payload.courseInfo.dept.slice(0, 200) : undefined,
+        level: typeof payload.courseInfo.level === "string" ? payload.courseInfo.level.slice(0, 40) : undefined,
+        topics: Array.isArray(payload.courseInfo.topics) ? payload.courseInfo.topics.slice(0, 20) : undefined,
+      }
+    : undefined;
   const geminiUrl =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
@@ -193,8 +309,8 @@ Deno.serve(async (req: Request) => {
     const geminiData = await geminiRes.json().catch(() => null);
 
     if (!geminiRes.ok) {
-      const msg = geminiData?.error?.message || `Gemini API error (${geminiRes.status})`;
-      return jsonResponse({ error: msg }, geminiRes.status >= 500 ? 502 : geminiRes.status);
+      console.error("Gemini API error:", geminiRes.status, geminiData?.error?.message || "unknown");
+      return jsonResponse(req, { error: "Could not generate a response. Please try again." }, 502);
     }
 
     const replyParts = geminiData?.candidates?.[0]?.content?.parts;
@@ -203,12 +319,12 @@ Deno.serve(async (req: Request) => {
       : "";
 
     if (!reply) {
-      return jsonResponse({ error: "Gemini returned an empty response." }, 502);
+      return jsonResponse(req, { error: "AI returned an empty response. Please try again." }, 502);
     }
 
-    return jsonResponse({ reply });
+    return jsonResponse(req, { reply });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to reach Gemini API.";
-    return jsonResponse({ error: message }, 502);
+    console.error("Failed to reach Gemini API:", err instanceof Error ? err.message : err);
+    return jsonResponse(req, { error: "Failed to reach AI service. Please try again." }, 502);
   }
 });

@@ -46,23 +46,9 @@ var BAD='That link has expired or was already used. Ask for a new one.';
 if(!window.db){showAsk('Could not reach the server. Check your internet and reload.')}
 else{
   db.auth.onAuthStateChange(function(event){if(event==='PASSWORD_RECOVERY')showSet()});
-  var params=new URLSearchParams(location.search),rt=params.get('reset_token');
-  if(rt){
-    if(history.replaceState)history.replaceState(null,'',location.pathname);
-    $('sub').textContent='Verifying reset link…';
-    fetch('/api/email/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:rt,type:'reset'})})
-      .then(function(r){return r.json().then(function(d){return{ok:r.ok&&d.ok,data:d}})})
-      .then(function(res){
-        if(res.ok){
-          db.auth.getSession().then(function(r){
-            if(r.data&&r.data.session)showSet();
-            else done('Reset link verified','Please open the Supabase recovery link in your email or sign in.');
-          });
-        }else showAsk((res.data&&res.data.error)||BAD);
-      }).catch(function(){showAsk(BAD)});
-  }else if(/[#&?]error(_code)?=/.test(LINK))showAsk(BAD);
+  if(/[#&?]error(_code)?=/.test(LINK))showAsk(BAD);
   else{
-    var fromEmail=/[#&]type=recovery/.test(LINK);
+    var fromEmail=/[#&]type=recovery/.test(LINK)||/[?&]code=/.test(LINK);
     if(fromEmail||flag()){
       $('sub').textContent='Checking your link…';
       db.auth.getSession().then(function(r){r.data.session?showSet():showAsk(BAD)}).catch(function(){showAsk(BAD)});
@@ -70,22 +56,20 @@ else{
   }
 }
 function sendReset(email){
-  return fetch('/api/email/send',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({type:'reset',email:email,redirectOrigin:location.origin})
-  }).then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok&&d.ok,status:r.status,data:d}})});
+  return db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname})
+    .then(function(r){
+      return{ok:!r.error,data:r.error?{error:r.error.message}:{}};
+    });
 }
 $('ask').onsubmit=function(e){
   e.preventDefault();
   if(!$('email').checkValidity()){msg.style.color='#B3261E';msg.textContent='Please enter a valid email address.';return}
   if(location.protocol==='file:'){msg.style.color='#B3261E';msg.textContent='Password reset only works on a web address (http or https), not a file opened from your computer.';return}
   var email=$('email').value.trim(),end=busy(this,'Sending…');
-  if(window.db)db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}).catch(function(){});
   sendReset(email).then(function(res){
     if(!res.ok)return end((res.data&&res.data.error)||'Could not send the reset email.');
     end('');
-    showOtp(email);
+    done('Check your email','We sent a password reset link to '+email+'. Open it to choose a new password.');
   }).catch(function(){end('Something went wrong. Please try again.')});
 };
 $('resend-otp').onclick=function(){

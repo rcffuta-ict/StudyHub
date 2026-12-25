@@ -20,13 +20,18 @@
   var USER_KEYS=['name','level','avatar_url','theme','exam-end','nt-owner','nt-exam','nt-forum','nt-daily','nt-lib','enrolled','progress','cp','cl','cgpa','cgpa-data','goals','cbt-history','cbt-last','cbt-run'];
   function clearUserCache(){try{USER_KEYS.forEach(function(k){localStorage.removeItem(k)})}catch(x){}}
   function say(text){var t=document.getElementById('toast');if(!t)return;t.textContent=text;t.classList.add('on');clearTimeout(say.t);say.t=setTimeout(function(){t.classList.remove('on')},2600)}
+  function safeUrl(u){
+    if(!u||typeof u!=='string')return '';
+    try{var p=new URL(u,location.origin);return(p.protocol==='https:'||p.protocol==='http:')?p.href:''}catch(e){return ''}
+  }
   function paintAvatar(el,url,name){
     if(!el)return;
     var letter=(name||'G').charAt(0).toUpperCase();
+    var su=safeUrl(url);
     el.textContent='';
-    if(url){
+    if(su){
       var img=document.createElement('img');
-      img.src=url;img.alt=name||'Profile photo';
+      img.src=su;img.alt=name||'Profile photo';
       img.onerror=function(){this.remove();el.textContent=letter};
       el.append(img);
     }else el.textContent=letter;

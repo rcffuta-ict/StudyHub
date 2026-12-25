@@ -12,13 +12,46 @@ function isValidEmail(email) {
   return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) && email.length <= 254;
 }
 
+function getAllowedOrigins() {
+  const list = ['http://localhost:5500', 'http://127.0.0.1:5500'];
+  if (process.env.APP_URL) list.push(process.env.APP_URL.trim().replace(/\/+$/, ''));
+  if (process.env.VERCEL_URL) list.push(`https://${process.env.VERCEL_URL.trim()}`);
+  if (process.env.ALLOWED_ORIGINS) {
+    for (const o of process.env.ALLOWED_ORIGINS.split(',')) {
+      const clean = o.trim().replace(/\/+$/, '');
+      if (clean) list.push(clean);
+    }
+  }
+  return new Set(list);
+}
+
 function safeOrigin(origin, req) {
-  if (typeof origin === 'string' && /^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin.trim())) {
-    return origin.trim();
+  const allowed = getAllowedOrigins();
+  if (typeof origin === 'string') {
+    const clean = origin.trim().replace(/\/+$/, '');
+    if (allowed.has(clean)) return clean;
   }
   const host = req.headers && req.headers.host;
-  if (host) return `http://${host}`;
-  return 'http://localhost:5500';
+  if (host) {
+    const httpsHost = `https://${host}`;
+    const httpHost = `http://${host}`;
+    if (allowed.has(httpsHost)) return httpsHost;
+    if (allowed.has(httpHost)) return httpHost;
+  }
+  return process.env.APP_URL
+    ? process.env.APP_URL.trim().replace(/\/+$/, '')
+    : (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : 'http://localhost:5500');
+}
+
+function getClientIp(req) {
+  const realIp = req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.split(',')[0].trim();
+  }
+  if (req.socket && req.socket.remoteAddress) {
+    return req.socket.remoteAddress;
+  }
+  return (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
 }
 
 function formatFrom(raw) {
@@ -55,9 +88,9 @@ module.exports = async function handler(req, res) {
   const rawName = typeof body.name === 'string' ? body.name.trim() : '';
   const firstName = rawName ? rawName.split(/\s+/)[0].slice(0, 40) : '';
 
-  if (type !== 'verify' && type !== 'reset' && type !== 'contact') {
-    res.statusCode = 400;
-    return res.end(JSON.stringify({ ok: false, error: 'Invalid email type.' }));
+  if (type !== 'contact') {
+    res.statusCode = 410;
+    return res.end(JSON.stringify({ ok: false, error: 'Verification and password reset emails are handled directly by Supabase Auth.' }));
   }
   if (!isValidEmail(email)) {
     res.statusCode = 400;
@@ -75,7 +108,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || 'unknown';
+  const ip = getClientIp(req);
   const limit = checkRateLimit(ip, email, type);
   if (!limit.ok) {
     res.statusCode = limit.status;
@@ -144,10 +177,11 @@ module.exports = async function handler(req, res) {
 
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
+      console.error('Resend API error:', r.status, data.message || 'unknown');
       res.statusCode = r.status >= 400 && r.status < 500 ? r.status : 502;
       return res.end(JSON.stringify({
         ok: false,
-        error: data.message || 'Could not send email. Please try again.'
+        error: 'Could not send email. Please try again.'
       }));
     }
 
