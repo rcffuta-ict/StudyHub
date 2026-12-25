@@ -377,7 +377,7 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- Footer ---------- */
 .foot{padding:64px 0 48px;overflow:hidden;background:#fff}
-.foot-grid{display:grid;grid-template-columns:380px repeat(3,1fr);gap:40px;align-items:start}
+.foot-grid{display:grid;grid-template-columns:320px repeat(4,1fr);gap:40px;align-items:start}
 .foot-logo{display:flex;align-items:center;margin-bottom:20px}
 .foot-logo .logo-img{height:32px}
 .foot-tagline{font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.4}
