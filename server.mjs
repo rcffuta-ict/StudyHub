@@ -82,14 +82,26 @@ const server = http.createServer(async (req, res) => {
     return res.end('Forbidden');
   }
 
-  fs.stat(filePath, (err, stat) => {
-    if (err || !stat.isFile()) {
-      res.statusCode = 404;
-      return res.end('Not found');
-    }
-    const ext = path.extname(filePath).toLowerCase();
+  const serveFile = (target) => {
+    const ext = path.extname(target).toLowerCase();
     res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
-    fs.createReadStream(filePath).pipe(res);
+    fs.createReadStream(target).pipe(res);
+  };
+
+  fs.stat(filePath, (err, stat) => {
+    if (!err && stat.isFile()) {
+      return serveFile(filePath);
+    }
+    if (!err && stat.isDirectory()) {
+      const idx = path.join(filePath, 'index.html');
+      return fs.stat(idx, (idxErr, idxStat) => {
+        if (!idxErr && idxStat.isFile()) return serveFile(idx);
+        res.statusCode = 404;
+        return res.end('Not found');
+      });
+    }
+    res.statusCode = 404;
+    return res.end('Not found');
   });
 });
 

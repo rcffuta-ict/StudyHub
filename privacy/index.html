@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — StudyHub</title>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<meta name="description" content="Privacy Policy for StudyHub (https://studyhub.rcffuta.com): how we collect, use, maintain, and protect your personal information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..400,0..1,0" rel="stylesheet">
+<link rel="stylesheet" href="/css/landing.css">
+<style>
+  /* Privacy Policy page layout (Light Mode only, matching StudyHub design tokens) */
+  :where(a:any-link, button):focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
+
+  .legal-hero {
+    padding: 136px 0 36px;
+    position: relative;
+  }
+
+  .legal-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .legal-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 20px;
+    transition: color .15s ease;
+  }
+
+  .legal-back:hover {
+    color: var(--orange);
+  }
+
+  .legal-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .legal-title {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.12;
+    color: var(--ink);
+    text-wrap: balance;
+    margin-bottom: 14px;
+  }
+
+  .legal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .legal-main {
+    padding: 0 0 96px;
+  }
+
+  .legal-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: clamp(24px, 4.5vw, 52px);
+  }
+
+  .legal-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .legal-card p {
+    font-size: 0.96875rem;
+    line-height: 1.72;
+    color: var(--text-2);
+    max-width: 68ch;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .legal-card p + p {
+    margin-top: 12px;
+  }
+
+  .legal-intro p + p {
+    margin-top: 0;
+  }
+
+  .legal-principles {
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+  }
+
+  .legal-principles h2 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .legal-toc {
+    margin-top: 28px;
+    padding: 24px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+  }
+
+  .legal-toc h2 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .legal-toc-list {
+    list-style: decimal;
+    padding-left: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 28px;
+  }
+
+  .legal-toc-list li {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .legal-toc-list a {
+    color: var(--ink);
+    font-weight: 500;
+    transition: color .15s ease;
+  }
+
+  .legal-toc-list a:hover {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal-section {
+    scroll-margin-top: 96px;
+    margin-top: 36px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .legal-section h2 {
+    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.3;
+    color: var(--ink);
+    text-wrap: balance;
+    margin-bottom: 14px;
+  }
+
+  .legal-list {
+    margin-top: 14px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 68ch;
+  }
+
+  .legal-principles .legal-list {
+    margin-top: 0;
+  }
+
+  .legal-list li {
+    font-size: 0.96875rem;
+    line-height: 1.68;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+
+  .legal-list li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .legal-link {
+    color: var(--orange);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-link:hover {
+    color: var(--orange-d);
+  }
+
+  .legal-contact-box {
+    margin-top: 16px;
+    padding: 18px 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-contact-box p {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .legal-toc-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .legal-hero {
+      padding: 108px 0 24px;
+    }
+    .legal-wrap {
+      padding: 0 18px;
+    }
+    .legal-main {
+      padding-bottom: 64px;
+    }
+    .legal-principles,
+    .legal-toc {
+      padding: 18px;
+    }
+    .legal-section {
+      margin-top: 28px;
+      padding-top: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="logo" aria-label="StudyHub home"><img class="logo-img" src="/assets/images/studyhub-logo.svg" alt="StudyHub"></a>
+    <nav class="nav-links" aria-label="Primary" id="navLinks">
+      <a href="/#products">Resources</a>
+      <a href="/#levels">Courses</a>
+      <a href="/#how">How it works</a>
+      <a href="/#about">About</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn btn-light m-only" href="/pages/login.html">Log in</a>
+      <a class="btn btn-orange m-only" href="/pages/signup.html">Get started</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-light btn-sm" href="/pages/login.html">Log in</a>
+      <a class="btn btn-orange btn-sm" href="/pages/signup.html">Get started</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span class="material-symbols-rounded ic-open" aria-hidden="true">menu</span><span class="material-symbols-rounded ic-close" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="legal-hero">
+    <div class="legal-wrap">
+      <a href="/" class="legal-back">
+        <span class="material-symbols-rounded" style="font-size:18px" aria-hidden="true">arrow_back</span>
+        <span>Back to StudyHub</span>
+      </a>
+      <h1 class="legal-title">Privacy Policy</h1>
+      <div class="legal-meta">
+        <span>Effective Date: December 25, 2026</span>
+        <span>Last Updated: December 25, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="legal-main" aria-label="Privacy Policy content">
+    <div class="legal-wrap">
+      <article class="legal-card">
+        <div class="legal-intro">
+          <p>This Privacy Policy governs the manner in which StudyHub ("StudyHub", "we", "us", or "our") collects, uses, maintains, and discloses information collected from users (referred to as "users", "you", or "your") of the StudyHub web platform (<a class="legal-link" href="https://studyhub.rcffuta.com">https://studyhub.rcffuta.com</a>, referred to as the "Platform").</p>
+          <p>StudyHub's mission is to help students learn smarter, stay organized, and grow together in one focused academic space. To do that, we need a bit of personal information from you—there's no way around it. We don't take that responsibility lightly. We recognize the importance of your privacy and your rights, and we want you to feel confident about using StudyHub and trusting us with your data. If you do not agree with this policy, please do not access or use the Platform.</p>
+          <p>The sections below cover everything you need to know. We've tried to keep them as straightforward as possible, even though there's a lot of detail. If you still have questions, reach out to us anytime at <a class="legal-link" href="mailto:studyhub@rcffuta.com">studyhub@rcffuta.com</a>.</p>
+        </div>
+
+        <section class="legal-principles" aria-labelledby="principles-heading">
+          <h2 id="principles-heading">Our Privacy Principles</h2>
+          <ul class="legal-list">
+            <li>We are committed to providing a safe, focused, and distraction-free academic environment.</li>
+            <li>We do not sell, rent, or trade your personal information to third parties.</li>
+            <li>We do not display third-party advertisements or use your academic data for targeted marketing.</li>
+            <li>We collect only the information necessary to run StudyHub and give you control over your profile and data.</li>
+          </ul>
+        </section>
+
+        <nav class="legal-toc" aria-label="Table of Contents">
+          <h2>Table of Contents</h2>
+          <ol class="legal-toc-list">
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#information-we-collect">Information We Collect</a></li>
+            <li><a href="#how-we-use-collected-information">How We Use Collected Information</a></li>
+            <li><a href="#how-we-obtain-relevant-information">How We Obtain Relevant Information</a></li>
+            <li><a href="#legal-bases-for-processing">Legal Bases for Processing</a></li>
+            <li><a href="#your-rights-regarding-personal-data">Your Rights Regarding Personal Data</a></li>
+            <li><a href="#google-api-services-user-data-policy">Google API Services User Data Policy (Limited Use)</a></li>
+            <li><a href="#legal-requirements">Legal Requirements</a></li>
+            <li><a href="#information-shared-with-communities">Information Shared with Communities on StudyHub</a></li>
+            <li><a href="#other-important-information">Other Important Information About Personal Data and the Platform</a></li>
+            <li><a href="#accessing-modifying-rectifying-correcting">Accessing, Modifying, Rectifying, and Correcting Collected Personal Data</a></li>
+            <li><a href="#protecting-personal-data">Protecting Personal Data</a></li>
+            <li><a href="#retention-of-personal-data">Retention of Personal Data</a></li>
+            <li><a href="#modifications-and-updates">Modifications and Updates to This Privacy Policy</a></li>
+            <li><a href="#applicability-of-this-privacy-policy">Applicability of This Privacy Policy</a></li>
+            <li><a href="#additional-information-and-assistance">Additional Information and Assistance</a></li>
+          </ol>
+        </nav>
+
+        <section class="legal-section" id="introduction">
+          <h2>1. Introduction</h2>
+          <p>Welcome to StudyHub (<a class="legal-link" href="https://studyhub.rcffuta.com">https://studyhub.rcffuta.com</a>), an academic learning and productivity platform offering courses, study materials, practice quizzes, academic calculators, and peer community features. This Privacy Policy explains how we collect, use, store, protect, and disclose personal information when you visit our website, create an account, sign in with Google, or use any of our academic tools.</p>
+        </section>
+
+        <section class="legal-section" id="information-we-collect">
+          <h2>2. Information We Collect</h2>
+          <p>Depending on how you interact with StudyHub, we may collect the following categories of personal and non-personal information:</p>
+          <ul class="legal-list">
+            <li><strong>Google Account Information (Sign In with Google):</strong> If you choose to sign in using Google OAuth, we request only basic, non-sensitive profile scopes (openid, email, and profile)—specifically your display name, verified email address, and profile photo URL. We do not request access to your Google password, Gmail, Google Drive, Google Calendar, or contacts.</li>
+            <li><strong>Account &amp; Profile Details:</strong> Your display name, email address, academic level or department preferences, uploaded profile photo, and optional settings such as exam countdown dates and notification preferences.</li>
+            <li><strong>Academic Activity &amp; Learning Data:</strong> Courses you enroll in, lecture and lesson completion progress, quiz attempts, scores, past question history, and CGPA calculator entries.</li>
+            <li><strong>Community &amp; User-Generated Content:</strong> Messages, posts, comments, StudyBuddy profile details, and other content you voluntarily share in StudyHub's community features.</li>
+            <li><strong>Technical &amp; Usage Information:</strong> Basic browser type, operating system, device screen information, authentication session tokens, and security logs needed to keep StudyHub secure and functioning properly.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="how-we-use-collected-information">
+          <h2>3. How We Use Collected Information</h2>
+          <p>We use the information we collect strictly to operate, maintain, and improve StudyHub, including to:</p>
+          <ul class="legal-list">
+            <li>Create, authenticate, and manage your StudyHub account (via email/password or Google Sign-In).</li>
+            <li>Deliver core academic tools and sync your course progress, quiz scores, and CGPA calculations across devices.</li>
+            <li>Display your chosen display name and profile photo when you participate in community features like the Forum and StudyBuddy.</li>
+            <li>Send essential transactional emails, such as password reset verification codes and account notifications.</li>
+            <li>Monitor performance, fix technical issues, prevent abuse or unauthorized access, and improve our educational offerings.</li>
+            <li>Generate anonymized, aggregated usage statistics that cannot reasonably identify any individual user.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="how-we-obtain-relevant-information">
+          <h2>4. How We Obtain Relevant Information</h2>
+          <p>We obtain information in three ways:</p>
+          <ul class="legal-list">
+            <li><strong>Directly from you:</strong> When you register, update your profile, enroll in courses, complete quizzes, use the CGPA calculator, post in the Forum, or contact us by email.</li>
+            <li><strong>Through Google OAuth (if you choose it):</strong> When you authenticate via Sign In with Google, Google shares your basic name, email, and profile picture with us based on your consent.</li>
+            <li><strong>Automatically:</strong> When your browser interacts with the Platform, basic technical logs and essential session cookies are generated to keep you securely signed in and protect the Platform from misuse.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="legal-bases-for-processing">
+          <h2>5. Legal Bases for Processing</h2>
+          <p>We process personal data only when we have a valid legal basis to do so, including:</p>
+          <ul class="legal-list">
+            <li><strong>Performance of a Contract:</strong> To provide the StudyHub account, courses, quizzes, and tools you sign up to use.</li>
+            <li><strong>Consent:</strong> Where you explicitly choose to connect your Google account, upload a profile photo, or share information in community features.</li>
+            <li><strong>Legitimate Interests:</strong> To maintain platform security, prevent fraud or abuse, troubleshoot bugs, and improve StudyHub for all students.</li>
+            <li><strong>Legal Obligation:</strong> To comply with applicable laws, regulations, or lawful requests.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="your-rights-regarding-personal-data">
+          <h2>6. Your Rights Regarding Personal Data</h2>
+          <p>Subject to applicable data protection laws (including the Nigeria Data Protection Act where applicable), you have the right to:</p>
+          <ul class="legal-list">
+            <li>Access and review the personal information associated with your account.</li>
+            <li>Correct or update inaccurate profile details.</li>
+            <li>Request deletion of your account and associated personal data.</li>
+            <li>Withdraw your consent or revoke Google OAuth access at any time from your Google Account permissions page (<a class="legal-link" href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>).</li>
+            <li>Object to or ask questions about how your data is processed by emailing <a class="legal-link" href="mailto:studyhub@rcffuta.com">studyhub@rcffuta.com</a>.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="google-api-services-user-data-policy">
+          <h2>7. Google API Services User Data Policy (Limited Use)</h2>
+          <p>StudyHub's use and transfer to any other app of information received from Google APIs will adhere strictly to the Google API Services User Data Policy, including the Limited Use requirements. Specifically:</p>
+          <ul class="legal-list">
+            <li>Google user data is used exclusively to authenticate you and personalize your StudyHub profile.</li>
+            <li>We do not use Google user data for targeted advertising, marketing profiling, or data brokering.</li>
+            <li>We do not sell or transfer Google user data to third parties except as strictly necessary to operate core hosting/authentication infrastructure, comply with the law, or protect platform security.</li>
+            <li>Human access to Google user data is prohibited except with your explicit consent, for security or abuse investigations, or when required by law.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="legal-requirements">
+          <h2>8. Legal Requirements</h2>
+          <p>We do not sell, rent, or trade your personal information. To operate StudyHub reliably, we share data only with trusted infrastructure service providers acting on our behalf:</p>
+          <ul class="legal-list">
+            <li><strong>Supabase:</strong> Secure authentication (including OAuth), database storage, and file hosting.</li>
+            <li><strong>Resend:</strong> Transactional emails (such as password reset codes and platform notifications).</li>
+            <li><strong>Vercel:</strong> Secure HTTPS web hosting and content delivery.</li>
+          </ul>
+          <p>We may also disclose personal information when reasonably necessary to comply with a valid legal obligation, court order, or law enforcement request, or to protect the safety, rights, and integrity of StudyHub and our users.</p>
+        </section>
+
+        <section class="legal-section" id="information-shared-with-communities">
+          <h2>9. Information Shared with Communities on StudyHub</h2>
+          <p>StudyHub includes collaborative features such as the Forum and StudyBuddy. Any display name, profile photo, or content you voluntarily choose to post in these areas may be visible to other signed-in StudyHub users. Please avoid sharing sensitive personal details (such as passwords, financial information, or private identification numbers) in public posts.</p>
+        </section>
+
+        <section class="legal-section" id="other-important-information">
+          <h2>10. Other Important Information About Personal Data and the Platform</h2>
+          <p><strong>Cookies &amp; Local Storage:</strong> We use essential cookies and browser local storage strictly to keep you signed in and remember basic interface preferences. We do not use invasive advertising cookies or cross-site tracking pixels.</p>
+          <p><strong>Links to Third-Party Content:</strong> StudyHub may embed or link to external educational resources. Those third-party sites are governed by their own privacy policies.</p>
+          <p><strong>Children &amp; Student Privacy:</strong> StudyHub is designed for university and higher-education students. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal data, email <a class="legal-link" href="mailto:studyhub@rcffuta.com">studyhub@rcffuta.com</a> so we can promptly review and remove it.</p>
+        </section>
+
+        <section class="legal-section" id="accessing-modifying-rectifying-correcting">
+          <h2>11. Accessing, Modifying, Rectifying, and Correcting Collected Personal Data</h2>
+          <p>You can review and update your display name, profile photo, academic level, and notification preferences directly inside your Settings drawer on StudyHub. If you cannot update something yourself or want to permanently delete your account, email <a class="legal-link" href="mailto:studyhub@rcffuta.com">studyhub@rcffuta.com</a> from your registered email address with the subject line "Account Deletion Request", and we will process your request promptly (typically within 7–14 business days).</p>
+        </section>
+
+        <section class="legal-section" id="protecting-personal-data">
+          <h2>12. Protecting Personal Data</h2>
+          <p>We apply reasonable technical and organizational safeguards to protect your personal information against unauthorized access, alteration, disclosure, or loss—including encrypted HTTPS/TLS connections in transit, secure OAuth 2.0 authentication, role-based access controls, and restricted database permissions. While we work hard to keep your data safe, no online system can guarantee complete immunity from security risks.</p>
+        </section>
+
+        <section class="legal-section" id="retention-of-personal-data">
+          <h2>13. Retention of Personal Data</h2>
+          <p>We retain your personal data only for as long as necessary to provide StudyHub's services to you. In determining retention periods, we consider whether the data is needed to maintain your account, support ongoing educational use, prevent fraud or abuse, or meet legal obligations. Once an account is deleted, we remove or anonymize personal data within a reasonable period (typically 7–14 business days), though limited de-identified/aggregated analytics may be retained.</p>
+        </section>
+
+        <section class="legal-section" id="modifications-and-updates">
+          <h2>14. Modifications and Updates to This Privacy Policy</h2>
+          <p>We may update this Privacy Policy periodically as StudyHub evolves or to reflect legal and technical changes. When we make updates, we will revise the Last Updated date at the top of this page. Your continued use of the Platform after changes are posted indicates your acceptance of the updated policy.</p>
+        </section>
+
+        <section class="legal-section" id="applicability-of-this-privacy-policy">
+          <h2>15. Applicability of This Privacy Policy</h2>
+          <p>This Privacy Policy applies solely to information collected through the StudyHub Platform (<a class="legal-link" href="https://studyhub.rcffuta.com">https://studyhub.rcffuta.com</a>) and does not apply to third-party websites, services, or platforms linked from StudyHub.</p>
+        </section>
+
+        <section class="legal-section" id="additional-information-and-assistance">
+          <h2>16. Additional Information and Assistance</h2>
+          <p>If you have any questions about this Privacy Policy, our data practices, or your rights, please contact us:</p>
+          <div class="legal-contact-box">
+            <p><strong>Platform:</strong> StudyHub</p>
+            <p><strong>Email:</strong> <a class="legal-link" href="mailto:studyhub@rcffuta.com">studyhub@rcffuta.com</a></p>
+            <p><strong>Website:</strong> <a class="legal-link" href="https://studyhub.rcffuta.com">https://studyhub.rcffuta.com</a></p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="foot-logo" aria-label="StudyHub home">
+          <img class="logo-img" src="/assets/images/studyhub-logo.svg" alt="StudyHub">
+        </a>
+        <p class="foot-tagline">Study smarter. Perform better.</p>
+        <p class="foot-copy">© 2026 StudyHub, RCF FUTA. All rights reserved.</p>
+        <div class="foot-social">
+          <a href="#" class="foot-social-btn" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="foot-social-btn" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="17.5" x2="17.51" y2="17.5"/></svg></a>
+          <a href="#" class="foot-social-btn" aria-label="WhatsApp Channel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h6>Product</h6>
+        <a href="/#products">Features</a>
+        <a href="/#levels">Your courses</a>
+        <a href="/#stories">Student stories</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h6>Company</h6>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact us</a>
+      </div>
+      <div class="foot-col">
+        <h6>Portals &amp; Admin</h6>
+        <a href="/pages/login.html">Student Portal Login</a>
+        <a href="/pages/admin-login.html">System Admin Login</a>
+      </div>
+      <div class="foot-col">
+        <h6>Legal</h6>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="#" aria-disabled="true" onclick="return false;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/landing.js" defer></script>
+</body>
+</html>
